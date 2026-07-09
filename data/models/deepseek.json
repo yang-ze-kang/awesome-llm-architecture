@@ -1,0 +1,64 @@
+{
+  "vendor": "DeepSeek",
+  "vendorZh": "深度求索",
+  "org": "DeepSeek (幻方量化)",
+  "openness": "open",
+  "homepage": "https://github.com/deepseek-ai",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "DeepSeek-V2",
+      "released": "2024-05",
+      "params": { "total": "236B", "active": "21B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "MLA (Multi-head Latent Attention)",
+        "tokenizer": "BBPE, 100k vocab",
+        "ffn": "DeepSeekMoE (细粒度专家 + 共享专家)",
+        "moe": "160 experts, 6 active + 2 共享专家",
+        "context": "128K",
+        "posEmbed": "RoPE (解耦 RoPE 用于 MLA)",
+        "notes": "首创 MLA，通过低秩 KV 压缩大幅降低推理显存"
+      },
+      "training": "预训练 8.1T tokens；MLA + DeepSeekMoE 显著降低训练成本",
+      "capabilities": "以极低成本达到强性能，开启 MLA/MoE 路线",
+      "sources": ["https://arxiv.org/abs/2405.04434"]
+    },
+    {
+      "name": "DeepSeek-V3",
+      "released": "2024-12",
+      "params": { "total": "671B", "active": "37B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "MLA",
+        "tokenizer": "BBPE, 128k vocab",
+        "ffn": "DeepSeekMoE + 无辅助损失负载均衡 (aux-loss-free)",
+        "moe": "256 routed experts, 8 active + 1 共享专家",
+        "context": "128K",
+        "posEmbed": "RoPE",
+        "notes": "MTP (Multi-Token Prediction) 训练目标；FP8 混合精度训练"
+      },
+      "training": "预训练 14.8T tokens；FP8 训练，训练成本约 278 万 GPU 小时；MTP + 无辅助损失均衡",
+      "capabilities": "开源模型第一梯队，代码/数学/推理全面对标顶级闭源模型",
+      "sources": ["https://arxiv.org/abs/2412.19437", "https://github.com/deepseek-ai/DeepSeek-V3"]
+    },
+    {
+      "name": "DeepSeek-R1",
+      "released": "2025-01",
+      "params": { "total": "671B", "active": "37B" },
+      "architecture": {
+        "type": "MoE (基于 V3-Base)",
+        "attention": "MLA",
+        "tokenizer": "BBPE, 128k vocab",
+        "ffn": "DeepSeekMoE",
+        "moe": "256 routed experts, 8 active + 1 共享专家",
+        "context": "128K",
+        "posEmbed": "RoPE",
+        "notes": "推理模型，思维链 (long CoT)"
+      },
+      "training": "在 V3-Base 上纯 RL (GRPO) 激发推理 (R1-Zero)，再冷启动 SFT + 多阶段 RL；蒸馏到 Qwen/Llama 小模型",
+      "capabilities": "大规模 RL 涌现长链推理，数学/代码推理对标 o1；开源推理模型标杆",
+      "sources": ["https://arxiv.org/abs/2501.12948", "https://github.com/deepseek-ai/DeepSeek-R1"]
+    }
+  ]
+}

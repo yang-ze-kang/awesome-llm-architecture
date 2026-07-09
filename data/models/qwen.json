@@ -1,0 +1,80 @@
+{
+  "vendor": "Qwen",
+  "vendorZh": "通义千问",
+  "org": "阿里巴巴 (Alibaba)",
+  "openness": "open",
+  "homepage": "https://github.com/QwenLM",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "Qwen1.5",
+      "released": "2024-02",
+      "params": { "total": "0.5B–72B" },
+      "architecture": {
+        "type": "Dense",
+        "attention": "GQA (部分尺寸) / MHA",
+        "tokenizer": "BPE, 151k vocab (tiktoken 风格 bbpe)",
+        "ffn": "SwiGLU",
+        "context": "32K",
+        "posEmbed": "RoPE",
+        "notes": "全系列 Dense，多尺寸覆盖 0.5B 到 72B"
+      },
+      "training": "预训练 + SFT + DPO",
+      "capabilities": "多语言与代码能力，为后续 Qwen2 打基础",
+      "sources": ["https://qwenlm.github.io/blog/qwen1.5/"]
+    },
+    {
+      "name": "Qwen2",
+      "released": "2024-06",
+      "params": { "total": "0.5B / 1.5B / 7B / 72B", "active": "57B-A14B (MoE 版激活 14B)" },
+      "architecture": {
+        "type": "Dense + MoE (57B-A14B)",
+        "attention": "GQA",
+        "tokenizer": "BPE, 151k vocab",
+        "ffn": "SwiGLU",
+        "moe": "57B-A14B: 64 experts, 8 active + 共享专家",
+        "context": "128K (Qwen2-72B-Instruct)",
+        "posEmbed": "RoPE + YaRN 长文本外推",
+        "notes": "首次引入 MoE 版本 (Qwen2-57B-A14B)，全系列统一 GQA"
+      },
+      "training": "预训练约 7T tokens，SFT + DPO；长上下文用 YaRN + Dual Chunk Attention",
+      "capabilities": "代码、数学、多语言全面提升，长文本可达 128K",
+      "sources": ["https://qwenlm.github.io/blog/qwen2/"]
+    },
+    {
+      "name": "Qwen2.5",
+      "released": "2024-09",
+      "params": { "total": "0.5B / 1.5B / 3B / 7B / 14B / 32B / 72B" },
+      "architecture": {
+        "type": "Dense",
+        "attention": "GQA",
+        "tokenizer": "BPE, 151k vocab",
+        "ffn": "SwiGLU",
+        "context": "128K (最大)",
+        "posEmbed": "RoPE",
+        "notes": "衍生 Qwen2.5-Coder、Qwen2.5-Math 专用模型"
+      },
+      "training": "预训练约 18T tokens；SFT + 多阶段 RLHF (含 GRPO)",
+      "capabilities": "知识、代码、数学、指令遵循大幅提升；结构化输出与长文本增强",
+      "sources": ["https://qwenlm.github.io/blog/qwen2.5/"]
+    },
+    {
+      "name": "Qwen3",
+      "released": "2025-04",
+      "params": { "total": "0.6B–235B", "active": "235B-A22B: 激活 22B；30B-A3B: 激活 3B" },
+      "architecture": {
+        "type": "Dense + MoE",
+        "attention": "GQA",
+        "tokenizer": "BPE, 151k vocab",
+        "ffn": "SwiGLU",
+        "moe": "Qwen3-235B-A22B: 128 experts, 8 active（无共享专家）",
+        "context": "128K (原生 32K + YaRN 扩展)",
+        "posEmbed": "RoPE",
+        "notes": "统一的 thinking / non-thinking 混合推理模式，单模型可切换深度思考"
+      },
+      "training": "预训练约 36T tokens，覆盖 119 种语言；思维链蒸馏 + 多阶段 RL；后训练引入 thinking budget 控制",
+      "capabilities": "引入混合思考模式（可开关推理），Agent/工具调用、代码、数学显著增强",
+      "sources": ["https://qwenlm.github.io/blog/qwen3/", "https://arxiv.org/abs/2505.09388"]
+    }
+  ]
+}

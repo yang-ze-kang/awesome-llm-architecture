@@ -1,0 +1,70 @@
+{
+  "vendor": "Claude",
+  "vendorZh": "Anthropic Claude",
+  "org": "Anthropic",
+  "openness": "closed",
+  "homepage": "https://www.anthropic.com/claude",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "Claude 3 (Haiku / Sonnet / Opus)",
+      "released": "2024-03",
+      "params": { "total": "unknown (未公开)" },
+      "architecture": {
+        "type": "unknown (推测 Dense)",
+        "attention": "unknown",
+        "tokenizer": "自研 BPE",
+        "context": "200K",
+        "notes": "三档尺寸 (Haiku/Sonnet/Opus)，原生多模态（图像输入）；架构完全闭源"
+      },
+      "training": "预训练 + Constitutional AI + RLHF/RLAIF（细节未公开）",
+      "capabilities": "多模态、长上下文、推理，建立 Haiku/Sonnet/Opus 三档命名",
+      "sources": ["https://www.anthropic.com/news/claude-3-family"]
+    },
+    {
+      "name": "Claude 3.5 / 3.7 Sonnet",
+      "released": "2024-06 / 2025-02",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "自研 BPE",
+        "context": "200K",
+        "notes": "3.7 引入 extended thinking（可切换的深度推理）；computer use 能力"
+      },
+      "training": "预训练 + RLHF；3.7 引入混合推理训练",
+      "capabilities": "代码、Agent、computer use 大幅提升；3.7 加入可控深度思考",
+      "sources": ["https://www.anthropic.com/news/claude-3-7-sonnet"]
+    },
+    {
+      "name": "Claude 4 / 4.5 (Opus / Sonnet / Haiku)",
+      "released": "2025",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "自研 BPE",
+        "context": "200K–1M",
+        "notes": "adaptive thinking、effort 参数、长上下文；架构参数未公开"
+      },
+      "training": "预训练 + Constitutional AI + 多阶段 RL；引入 adaptive thinking",
+      "capabilities": "长程 Agent、代码、知识工作全面提升；上下文扩展至 1M",
+      "sources": ["https://www.anthropic.com/news"]
+    },
+    {
+      "name": "Claude Opus 4.7 / 4.8, Sonnet 5, Fable 5",
+      "released": "2026",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "自研 BPE（4.7 起更新分词器）",
+        "context": "1M",
+        "notes": "adaptive thinking（默认，budget_tokens 移除）、effort 支持 low–max/xhigh、高分辨率视觉 (2576px)；Fable 5 为最强旗舰"
+      },
+      "training": "预训练 + Constitutional AI + 大规模 RL；面向长程自主 Agent 优化",
+      "capabilities": "长程自主 Agent、代码、知识工作达 SOTA；Fable 5 面向最难的推理与长程任务",
+      "sources": ["https://platform.claude.com/docs/en/about-claude/models/overview"]
+    }
+  ]
+}

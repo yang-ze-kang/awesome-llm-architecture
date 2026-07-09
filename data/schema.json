@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LLM Vendor Data",
+  "type": "object",
+  "required": ["vendor", "vendorZh", "org", "openness", "lastReviewed", "versions"],
+  "additionalProperties": false,
+  "properties": {
+    "vendor": { "type": "string", "description": "厂商/模型系列英文名，如 Qwen" },
+    "vendorZh": { "type": "string", "description": "中文名，如 通义千问" },
+    "org": { "type": "string", "description": "研发机构，如 阿里巴巴" },
+    "openness": { "type": "string", "enum": ["open", "closed", "partial"], "description": "开源程度" },
+    "homepage": { "type": "string", "description": "官方主页/文档链接（可选）" },
+    "lastReviewed": { "type": "string", "description": "上次核对日期 YYYY-MM-DD" },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "architecture"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "description": "版本/模型名，如 Qwen3-235B-A22B" },
+          "released": { "type": "string", "description": "发布时间 YYYY-MM 或 YYYY-MM-DD" },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "total": { "type": "string", "description": "总参数量，如 235B；未知填 unknown" },
+              "active": { "type": "string", "description": "激活参数量（MoE），如 22B" }
+            }
+          },
+          "architecture": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "description": "Dense | MoE | Hybrid | unknown" },
+              "attention": { "type": "string", "description": "MHA | MQA | GQA | MLA | Linear | Hybrid | unknown" },
+              "tokenizer": { "type": "string" },
+              "ffn": { "type": "string", "description": "如 SwiGLU" },
+              "moe": { "type": "string", "description": "专家配置，如 128 experts, 8 active" },
+              "context": { "type": "string", "description": "上下文长度，如 128K" },
+              "posEmbed": { "type": "string", "description": "位置编码，如 RoPE" },
+              "notes": { "type": "string", "description": "其他架构要点" }
+            }
+          },
+          "training": { "type": "string", "description": "训练方式：预训练规模、SFT/RLHF/DPO/蒸馏等" },
+          "capabilities": { "type": "string", "description": "核心能力进化（相对上一版）" },
+          "sources": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "公开信息来源链接"
+          }
+        }
+      }
+    }
+  }
+}

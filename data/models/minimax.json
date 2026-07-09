@@ -1,0 +1,46 @@
+{
+  "vendor": "MiniMax",
+  "vendorZh": "MiniMax 稀宇科技",
+  "org": "MiniMax",
+  "openness": "partial",
+  "homepage": "https://github.com/MiniMax-AI",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "MiniMax-Text-01 / abab",
+      "released": "2025-01",
+      "params": { "total": "456B", "active": "45.9B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "Hybrid (Lightning Attention 线性注意力 + 少量 Softmax)",
+        "tokenizer": "BPE",
+        "ffn": "MoE",
+        "moe": "32 experts, 2 active",
+        "context": "1M (训练) / 4M (推理)",
+        "posEmbed": "RoPE (Softmax 层)",
+        "notes": "以线性注意力 (Lightning Attention) 为主的混合架构，7/8 层线性 + 1 层 Softmax，超长上下文成本低"
+      },
+      "training": "大规模预训练 + SFT + RLHF；线性注意力大幅降低长序列计算成本",
+      "capabilities": "超长上下文（400万 token）、低成本推理",
+      "sources": ["https://arxiv.org/abs/2501.08313", "https://github.com/MiniMax-AI/MiniMax-01"]
+    },
+    {
+      "name": "MiniMax-M1",
+      "released": "2025-06",
+      "params": { "total": "456B", "active": "45.9B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "Hybrid (Lightning Attention + Softmax)",
+        "tokenizer": "BPE",
+        "ffn": "MoE",
+        "moe": "32 experts, 2 active",
+        "context": "1M",
+        "posEmbed": "RoPE",
+        "notes": "首个基于线性注意力的开源推理模型；CISPO RL 算法，思维链推理"
+      },
+      "training": "在 Text-01 基础上大规模 RL（CISPO 算法）激发推理；线性注意力使长 CoT 推理成本可控",
+      "capabilities": "长链推理、超长上下文、Agent/工具使用，推理效率高",
+      "sources": ["https://arxiv.org/abs/2506.13585", "https://github.com/MiniMax-AI/MiniMax-M1"]
+    }
+  ]
+}

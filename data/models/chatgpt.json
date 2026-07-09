@@ -1,0 +1,70 @@
+{
+  "vendor": "ChatGPT / GPT",
+  "vendorZh": "OpenAI GPT 系列",
+  "org": "OpenAI",
+  "openness": "closed",
+  "homepage": "https://openai.com/",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "GPT-3.5 Turbo",
+      "released": "2022-11",
+      "params": { "total": "unknown (未公开)" },
+      "architecture": {
+        "type": "Dense (推测)",
+        "attention": "MHA (推测)",
+        "tokenizer": "BPE (cl100k_base)",
+        "context": "4K–16K",
+        "notes": "ChatGPT 初代基座，架构细节闭源；GPT-3 为 Dense Transformer"
+      },
+      "training": "预训练 + SFT + RLHF (PPO)，首次大规模落地 RLHF 对齐",
+      "capabilities": "对话、指令遵循，引爆 LLM 应用浪潮",
+      "sources": ["https://openai.com/blog/chatgpt"]
+    },
+    {
+      "name": "GPT-4",
+      "released": "2023-03",
+      "params": { "total": "unknown (传闻 MoE，官方未证实)" },
+      "architecture": {
+        "type": "MoE (广泛推测，未官方确认)",
+        "attention": "unknown",
+        "tokenizer": "BPE (cl100k_base)",
+        "context": "8K / 32K (后续 Turbo 128K)",
+        "notes": "多模态 (GPT-4V 支持图像输入)；架构参数完全闭源"
+      },
+      "training": "大规模预训练 + RLHF；技术报告未披露参数与数据细节",
+      "capabilities": "推理、代码、多语言大幅提升，多模态视觉理解",
+      "sources": ["https://arxiv.org/abs/2303.08774"]
+    },
+    {
+      "name": "GPT-4o",
+      "released": "2024-05",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "o200k_base (新分词器)",
+        "context": "128K",
+        "notes": "原生全模态 (文本/音频/图像统一模型)，低延迟实时语音"
+      },
+      "training": "端到端多模态预训练 + 对齐（细节未公开）",
+      "capabilities": "实时语音对话、视觉、多语言，速度与成本优化",
+      "sources": ["https://openai.com/index/hello-gpt-4o/"]
+    },
+    {
+      "name": "o1 / o3 (推理模型)",
+      "released": "2024-09 / 2025",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "o200k_base",
+        "context": "128K–200K",
+        "notes": "推理专用系列，训练时/推理时强化长链思考 (test-time compute)"
+      },
+      "training": "大规模 RL 训练长链推理 (chain-of-thought)，推理时投入更多计算",
+      "capabilities": "数学、代码、科学推理显著提升；o3 进一步增强",
+      "sources": ["https://openai.com/index/learning-to-reason-with-llms/"]
+    }
+  ]
+}

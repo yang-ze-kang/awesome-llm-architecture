@@ -1,0 +1,61 @@
+{
+  "vendor": "Kimi",
+  "vendorZh": "月之暗面 Kimi",
+  "org": "月之暗面 (Moonshot AI)",
+  "openness": "partial",
+  "homepage": "https://github.com/MoonshotAI",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "Moonshot v1 (Kimi Chat)",
+      "released": "2024",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "unknown",
+        "context": "128K–200万字",
+        "notes": "以超长上下文中文对话著称，早期为闭源"
+      },
+      "training": "大规模预训练 + RLHF（细节未公开）",
+      "capabilities": "超长上下文、中文理解、文档问答",
+      "sources": ["https://kimi.moonshot.cn/"]
+    },
+    {
+      "name": "Kimi K2",
+      "released": "2025-07",
+      "params": { "total": "1T", "active": "32B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "MLA (Multi-head Latent Attention)",
+        "tokenizer": "BBPE",
+        "ffn": "SwiGLU + 细粒度专家",
+        "moe": "384 experts, 8 active + 1 共享专家",
+        "context": "128K",
+        "posEmbed": "RoPE",
+        "notes": "1T 总参数开源 MoE；使用 MuonClip 优化器稳定超大规模训练"
+      },
+      "training": "预训练约 15.5T tokens，MuonClip 优化器；面向 Agent 的大规模工具使用后训练",
+      "capabilities": "开源顶级 Agent/代码模型，工具调用、长程任务能力突出",
+      "sources": ["https://github.com/MoonshotAI/Kimi-K2", "https://arxiv.org/abs/2507.20534"]
+    },
+    {
+      "name": "Kimi K2 Thinking",
+      "released": "2025-11",
+      "params": { "total": "1T", "active": "32B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "MLA",
+        "tokenizer": "BBPE",
+        "ffn": "SwiGLU + 细粒度专家",
+        "moe": "384 experts, 8 active + 1 共享专家",
+        "context": "256K",
+        "posEmbed": "RoPE",
+        "notes": "在 K2 基础上加入深度思考（long CoT）与交错式工具调用；原生 INT4 量化推理"
+      },
+      "training": "在 K2 基础上强化推理 RL；面向长程 Agent（数百步工具调用）优化",
+      "capabilities": "深度推理 + 工具调用交错，长程 Agent 任务显著增强",
+      "sources": ["https://github.com/MoonshotAI/Kimi-K2", "https://moonshotai.github.io/Kimi-K2/"]
+    }
+  ]
+}

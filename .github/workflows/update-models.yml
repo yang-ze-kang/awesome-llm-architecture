@@ -1,0 +1,39 @@
+name: Daily model update
+
+on:
+  schedule:
+    # 每天一次，UTC 03:17（非整点，避免与他人任务撞点）
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+      - name: Run model update
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/update_models.py
+      - name: Create pull request if changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: 'chore: 自动更新 LLM 模型数据'
+          title: '自动更新：LLM 模型数据'
+          body: |
+            由每日定时任务借助 Claude（`claude-opus-4-8` + web search）检索并生成。
+
+            ⚠️ 合并前请人工核对：确认新增/修改的版本信息、参数量与来源链接准确，
+            尤其是闭源模型的公开信息，避免模型幻觉进入站点。
+          branch: auto/model-update
+          delete-branch: true
+          add-paths: data/models/*.json

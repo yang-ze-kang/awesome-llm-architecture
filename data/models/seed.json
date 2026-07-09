@@ -1,0 +1,57 @@
+{
+  "vendor": "Seed",
+  "vendorZh": "字节跳动 Seed",
+  "org": "字节跳动 (ByteDance)",
+  "openness": "partial",
+  "homepage": "https://seed.bytedance.com/",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "Doubao-pro (豆包)",
+      "released": "2024",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "unknown",
+        "context": "32K–256K (不同版本)",
+        "notes": "豆包主力闭源对话模型，架构细节未公开"
+      },
+      "training": "大规模预训练 + RLHF（细节未公开）",
+      "capabilities": "中文对话、长文本、多模态版本",
+      "sources": ["https://www.volcengine.com/product/doubao"]
+    },
+    {
+      "name": "Seed-OSS-36B",
+      "released": "2025-08",
+      "params": { "total": "36B" },
+      "architecture": {
+        "type": "Dense",
+        "attention": "GQA",
+        "tokenizer": "BPE",
+        "ffn": "SwiGLU",
+        "context": "512K",
+        "posEmbed": "RoPE",
+        "notes": "Seed 团队开源的 Dense 模型，原生超长 512K 上下文；可控 thinking budget"
+      },
+      "training": "预训练约 12T tokens；支持推理预算控制",
+      "capabilities": "长上下文、推理、Agent，开源可商用",
+      "sources": ["https://github.com/ByteDance-Seed/seed-oss"]
+    },
+    {
+      "name": "Seed1.5 / Seed1.6 (Doubao 1.5/1.6)",
+      "released": "2025",
+      "params": { "total": "unknown", "active": "MoE，激活参数未公开" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "unknown",
+        "tokenizer": "unknown",
+        "context": "长上下文（256K 级）",
+        "notes": "闭源旗舰，MoE 架构；含深度思考（thinking）模式与多模态版本"
+      },
+      "training": "大规模预训练 + 多阶段 RL；引入深度思考能力",
+      "capabilities": "推理、代码、多模态、深度思考模式",
+      "sources": ["https://seed.bytedance.com/"]
+    }
+  ]
+}
