@@ -4,6 +4,8 @@
   "org": "月之暗面 (Moonshot AI)",
   "openness": "partial",
   "homepage": "https://github.com/MoonshotAI",
+  "summary": "月之暗面 Kimi，从超长上下文闭源对话起家，到开源 1T MoE 的 K2 与深度思考 K2 Thinking，并推出 Kimi-VL 多模态。",
+  "summaryEn": "Moonshot's Kimi — from long-context closed chat to the open 1T-MoE K2 and reasoning-focused K2 Thinking, plus the Kimi-VL multimodal line.",
   "lastReviewed": "2026-07-09",
   "versions": [
     {
@@ -15,11 +17,35 @@
         "attention": "unknown",
         "tokenizer": "unknown",
         "context": "128K–200万字",
-        "notes": "以超长上下文中文对话著称，早期为闭源"
+        "notes": "以超长上下文中文对话著称，早期为闭源",
+        "notesEn": "Known for ultra-long-context Chinese chat; originally closed-source."
       },
       "training": "大规模预训练 + RLHF（细节未公开）",
+      "trainingEn": "Large-scale pretraining + RLHF (details undisclosed).",
       "capabilities": "超长上下文、中文理解、文档问答",
+      "capabilitiesEn": "Ultra-long context, Chinese comprehension, document QA.",
       "sources": ["https://kimi.moonshot.cn/"]
+    },
+    {
+      "name": "Kimi-VL-A3B (视觉多模态)",
+      "released": "2025-04",
+      "params": { "total": "~16B", "active": "~2.8B" },
+      "architecture": {
+        "type": "MoE (视觉语言模型)",
+        "attention": "MLA (LLM) + MoonViT 原生分辨率视觉编码器",
+        "tokenizer": "BBPE",
+        "ffn": "SwiGLU + 细粒度专家",
+        "context": "128K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "MoonViT (~400M) 原生分辨率视觉编码器 + A3B MoE 语言模型；提供 Instruct 与 Thinking 版本",
+        "notesEn": "MoonViT (~400M) native-resolution vision encoder + A3B MoE LLM; Instruct and Thinking variants."
+      },
+      "training": "视觉-语言联合预训练 + SFT + RL；Thinking 版加入长链推理",
+      "trainingEn": "Joint vision-language pretraining + SFT + RL; Thinking variant adds long-CoT.",
+      "capabilities": "多模态推理、长上下文、高分辨率视觉理解，激活参数小而强",
+      "capabilitiesEn": "Multimodal reasoning, long context and high-res vision with small active footprint.",
+      "sources": ["https://arxiv.org/abs/2504.07491", "https://github.com/MoonshotAI/Kimi-VL"]
     },
     {
       "name": "Kimi K2",
@@ -31,12 +57,17 @@
         "tokenizer": "BBPE",
         "ffn": "SwiGLU + 细粒度专家",
         "moe": "384 experts, 8 active + 1 共享专家",
+        "layers": "61 layers",
         "context": "128K",
         "posEmbed": "RoPE",
-        "notes": "1T 总参数开源 MoE；使用 MuonClip 优化器稳定超大规模训练"
+        "norm": "RMSNorm",
+        "notes": "1T 总参数开源 MoE；使用 MuonClip 优化器稳定超大规模训练",
+        "notesEn": "1T-param open MoE; MuonClip optimizer stabilizes ultra-large-scale training."
       },
       "training": "预训练约 15.5T tokens，MuonClip 优化器；面向 Agent 的大规模工具使用后训练",
+      "trainingEn": "~15.5T tokens with MuonClip; large-scale agentic tool-use post-training.",
       "capabilities": "开源顶级 Agent/代码模型，工具调用、长程任务能力突出",
+      "capabilitiesEn": "Top open agentic/coding model with strong tool-use and long-horizon tasks.",
       "sources": ["https://github.com/MoonshotAI/Kimi-K2", "https://arxiv.org/abs/2507.20534"]
     },
     {
@@ -49,12 +80,17 @@
         "tokenizer": "BBPE",
         "ffn": "SwiGLU + 细粒度专家",
         "moe": "384 experts, 8 active + 1 共享专家",
+        "layers": "61 layers",
         "context": "256K",
         "posEmbed": "RoPE",
-        "notes": "在 K2 基础上加入深度思考（long CoT）与交错式工具调用；原生 INT4 量化推理"
+        "norm": "RMSNorm",
+        "notes": "在 K2 基础上加入深度思考（long CoT）与交错式工具调用；原生 INT4 量化推理",
+        "notesEn": "Adds deep thinking (long CoT) and interleaved tool calls on top of K2; native INT4 quantized inference."
       },
       "training": "在 K2 基础上强化推理 RL；面向长程 Agent（数百步工具调用）优化",
+      "trainingEn": "Reasoning-focused RL on K2; tuned for long-horizon agents (hundreds of tool calls).",
       "capabilities": "深度推理 + 工具调用交错，长程 Agent 任务显著增强",
+      "capabilitiesEn": "Interleaved deep reasoning and tool use; big gains on long-horizon agent tasks.",
       "sources": ["https://github.com/MoonshotAI/Kimi-K2", "https://moonshotai.github.io/Kimi-K2/"]
     }
   ]

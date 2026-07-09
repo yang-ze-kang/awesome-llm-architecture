@@ -4,6 +4,8 @@
   "org": "阿里巴巴 (Alibaba)",
   "openness": "open",
   "homepage": "https://github.com/QwenLM",
+  "summary": "阿里通义千问系列，Dense 与 MoE 双线并进，从 Qwen1.5 到 Qwen3-Next/Max，并覆盖视觉、音频、全模态。",
+  "summaryEn": "Alibaba's Qwen family — dense and MoE lines spanning Qwen1.5 to Qwen3-Next/Max, plus vision, audio and omni-modal variants.",
   "lastReviewed": "2026-07-09",
   "versions": [
     {
@@ -13,14 +15,18 @@
       "architecture": {
         "type": "Dense",
         "attention": "GQA (部分尺寸) / MHA",
-        "tokenizer": "BPE, 151k vocab (tiktoken 风格 bbpe)",
+        "tokenizer": "BBPE, 151k vocab (tiktoken 风格)",
         "ffn": "SwiGLU",
         "context": "32K",
         "posEmbed": "RoPE",
-        "notes": "全系列 Dense，多尺寸覆盖 0.5B 到 72B"
+        "norm": "RMSNorm (Pre-Norm)",
+        "notes": "全系列 Dense，多尺寸覆盖 0.5B 到 72B",
+        "notesEn": "All-dense series; sizes from 0.5B to 72B."
       },
       "training": "预训练 + SFT + DPO",
+      "trainingEn": "Pretraining + SFT + DPO.",
       "capabilities": "多语言与代码能力，为后续 Qwen2 打基础",
+      "capabilitiesEn": "Multilingual and coding ability; groundwork for Qwen2.",
       "sources": ["https://qwenlm.github.io/blog/qwen1.5/"]
     },
     {
@@ -30,15 +36,19 @@
       "architecture": {
         "type": "Dense + MoE (57B-A14B)",
         "attention": "GQA",
-        "tokenizer": "BPE, 151k vocab",
+        "tokenizer": "BBPE, 151k vocab",
         "ffn": "SwiGLU",
         "moe": "57B-A14B: 64 experts, 8 active + 共享专家",
         "context": "128K (Qwen2-72B-Instruct)",
         "posEmbed": "RoPE + YaRN 长文本外推",
-        "notes": "首次引入 MoE 版本 (Qwen2-57B-A14B)，全系列统一 GQA"
+        "norm": "RMSNorm",
+        "notes": "首次引入 MoE 版本 (Qwen2-57B-A14B)，全系列统一 GQA",
+        "notesEn": "First MoE variant (Qwen2-57B-A14B); GQA unified across the series."
       },
       "training": "预训练约 7T tokens，SFT + DPO；长上下文用 YaRN + Dual Chunk Attention",
+      "trainingEn": "~7T tokens pretraining, SFT + DPO; long context via YaRN + Dual Chunk Attention.",
       "capabilities": "代码、数学、多语言全面提升，长文本可达 128K",
+      "capabilitiesEn": "Broad gains in code, math and multilingual; up to 128K context.",
       "sources": ["https://qwenlm.github.io/blog/qwen2/"]
     },
     {
@@ -48,15 +58,61 @@
       "architecture": {
         "type": "Dense",
         "attention": "GQA",
-        "tokenizer": "BPE, 151k vocab",
+        "tokenizer": "BBPE, 151k vocab",
         "ffn": "SwiGLU",
         "context": "128K (最大)",
         "posEmbed": "RoPE",
-        "notes": "衍生 Qwen2.5-Coder、Qwen2.5-Math 专用模型"
+        "norm": "RMSNorm",
+        "notes": "衍生 Qwen2.5-Coder、Qwen2.5-Math 专用模型",
+        "notesEn": "Spawned specialized Qwen2.5-Coder and Qwen2.5-Math models."
       },
       "training": "预训练约 18T tokens；SFT + 多阶段 RLHF (含 GRPO)",
+      "trainingEn": "~18T tokens pretraining; SFT + multi-stage RLHF (incl. GRPO).",
       "capabilities": "知识、代码、数学、指令遵循大幅提升；结构化输出与长文本增强",
+      "capabilitiesEn": "Major gains in knowledge, code, math and instruction following; better structured output and long context.",
       "sources": ["https://qwenlm.github.io/blog/qwen2.5/"]
+    },
+    {
+      "name": "Qwen2.5-VL (视觉多模态)",
+      "released": "2025-01",
+      "params": { "total": "3B / 7B / 72B" },
+      "architecture": {
+        "type": "Dense (视觉语言模型)",
+        "attention": "GQA (LLM) + 窗口注意力 (视觉编码器)",
+        "tokenizer": "BBPE, 151k vocab",
+        "ffn": "SwiGLU",
+        "context": "128K",
+        "posEmbed": "MRoPE (多模态旋转位置编码，含绝对时间)",
+        "norm": "RMSNorm",
+        "notes": "原生动态分辨率 ViT 编码器 + 窗口注意力降低计算；支持文档解析、目标定位、长视频理解与时间对齐",
+        "notesEn": "Native dynamic-resolution ViT with window attention; document parsing, grounding, long-video understanding with temporal alignment."
+      },
+      "training": "视觉-语言联合预训练 + SFT + RL；ViT 从头训练并对齐 Qwen2.5 LLM",
+      "trainingEn": "Joint vision-language pretraining + SFT + RL; ViT trained from scratch and aligned to the Qwen2.5 LLM.",
+      "capabilities": "图像/文档理解、视觉定位、长视频与 Agent 视觉操作能力显著增强",
+      "capabilitiesEn": "Strong image/document understanding, visual grounding, long-video and visual-agent capabilities.",
+      "sources": ["https://qwenlm.github.io/blog/qwen2.5-vl/", "https://arxiv.org/abs/2502.13923"]
+    },
+    {
+      "name": "Qwen2-Audio (音频多模态)",
+      "released": "2024-08",
+      "params": { "total": "~8.4B" },
+      "architecture": {
+        "type": "Dense (音频语言模型)",
+        "attention": "GQA (LLM) + Whisper 风格音频编码器",
+        "tokenizer": "BBPE, 151k vocab",
+        "ffn": "SwiGLU",
+        "context": "32K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "音频编码器 + Qwen LLM；支持语音对话与音频分析两种模式",
+        "notesEn": "Audio encoder + Qwen LLM; supports voice-chat and audio-analysis modes."
+      },
+      "training": "音频-文本对齐预训练 + SFT + DPO",
+      "trainingEn": "Audio-text alignment pretraining + SFT + DPO.",
+      "capabilities": "语音、声音、音乐理解与语音指令跟随",
+      "capabilitiesEn": "Speech, sound and music understanding with voice-instruction following.",
+      "sources": ["https://arxiv.org/abs/2407.10759", "https://github.com/QwenLM/Qwen2-Audio"]
     },
     {
       "name": "Qwen3",
@@ -64,17 +120,87 @@
       "params": { "total": "0.6B–235B", "active": "235B-A22B: 激活 22B；30B-A3B: 激活 3B" },
       "architecture": {
         "type": "Dense + MoE",
-        "attention": "GQA",
-        "tokenizer": "BPE, 151k vocab",
+        "attention": "GQA + QK-Norm",
+        "tokenizer": "BBPE, 151k vocab",
         "ffn": "SwiGLU",
         "moe": "Qwen3-235B-A22B: 128 experts, 8 active（无共享专家）",
+        "layers": "Qwen3-235B-A22B: 94 layers",
         "context": "128K (原生 32K + YaRN 扩展)",
         "posEmbed": "RoPE",
-        "notes": "统一的 thinking / non-thinking 混合推理模式，单模型可切换深度思考"
+        "norm": "RMSNorm + QK-Norm (取代 QKV-bias)",
+        "notes": "统一的 thinking / non-thinking 混合推理模式，单模型可切换深度思考",
+        "notesEn": "Unified thinking / non-thinking hybrid reasoning; a single model can toggle deep thinking."
       },
       "training": "预训练约 36T tokens，覆盖 119 种语言；思维链蒸馏 + 多阶段 RL；后训练引入 thinking budget 控制",
+      "trainingEn": "~36T tokens over 119 languages; CoT distillation + multi-stage RL; post-training adds thinking-budget control.",
       "capabilities": "引入混合思考模式（可开关推理），Agent/工具调用、代码、数学显著增强",
+      "capabilitiesEn": "Introduces toggleable hybrid thinking; strong gains in agent/tool use, code and math.",
       "sources": ["https://qwenlm.github.io/blog/qwen3/", "https://arxiv.org/abs/2505.09388"]
+    },
+    {
+      "name": "Qwen3-Next-80B-A3B",
+      "released": "2025-09",
+      "params": { "total": "80B", "active": "~3B" },
+      "architecture": {
+        "type": "Hybrid MoE",
+        "attention": "混合：Gated DeltaNet (线性注意力) + Gated Attention (全注意力)，3:1 交错",
+        "tokenizer": "BBPE, 151k vocab",
+        "ffn": "SwiGLU",
+        "moe": "512 experts, 10 active + 1 共享专家（高稀疏度）",
+        "context": "原生 256K（可扩展至 1M）",
+        "posEmbed": "RoPE (全注意力层)",
+        "norm": "RMSNorm + Zero-Centered RMSNorm，QK-Norm",
+        "notes": "极高稀疏 MoE + 混合线性/全注意力；含 MTP 多 token 预测，训练与长文本推理效率大幅提升",
+        "notesEn": "Ultra-sparse MoE + hybrid linear/full attention; multi-token prediction; big gains in training and long-context inference efficiency."
+      },
+      "training": "Qwen3 语料子集预训练；MTP 训练目标；混合思考后训练（Instruct / Thinking 两版）",
+      "trainingEn": "Pretrained on a Qwen3 corpus subset; MTP objective; hybrid-thinking post-training (Instruct / Thinking variants).",
+      "capabilities": "以 3B 激活参数逼近 235B 级性能，长上下文与推理吞吐极高",
+      "capabilitiesEn": "Approaches 235B-class quality with only ~3B active params; very high long-context throughput.",
+      "sources": ["https://qwenlm.github.io/blog/qwen3_next/", "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct"]
+    },
+    {
+      "name": "Qwen3-Max",
+      "released": "2025-09",
+      "params": { "total": "1T+", "active": "MoE，激活参数未公开" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "unknown",
+        "tokenizer": "BBPE, 151k vocab",
+        "ffn": "SwiGLU",
+        "context": "长上下文（256K 级）",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "通义系列迄今最大模型，1T+ 参数 MoE；转为闭源（仅 API），含生产级 thinking 模式",
+        "notesEn": "Largest Qwen model to date, 1T+ MoE; closed (API-only) with production-grade thinking mode."
+      },
+      "training": "超大规模预训练 + 多阶段 RL（细节未公开）",
+      "trainingEn": "Very large-scale pretraining + multi-stage RL (details undisclosed).",
+      "capabilities": "编码与 Agent 基准领先，通义旗舰能力天花板",
+      "capabilitiesEn": "Leading coding and agentic benchmarks; Qwen's flagship capability ceiling.",
+      "sources": ["https://qwen.ai/blog?id=qwen3-max", "https://www.alibabacloud.com/blog/qwen3-max-just-scale-it_602621"]
+    },
+    {
+      "name": "Qwen3-VL (视觉多模态)",
+      "released": "2025-09",
+      "params": { "total": "Dense 4B / 8B；MoE 30B-A3B / 235B-A22B", "active": "235B-A22B: 22B；30B-A3B: 3B" },
+      "architecture": {
+        "type": "Dense + MoE (视觉语言模型)",
+        "attention": "GQA + QK-Norm (LLM) + ViT 视觉编码器",
+        "tokenizer": "BBPE, 151k vocab",
+        "ffn": "SwiGLU",
+        "moe": "235B-A22B: 128 experts, 8 active",
+        "context": "原生 256K（可扩展至 1M）交错多模态上下文",
+        "posEmbed": "Interleaved-MRoPE (交错多模态旋转位置编码)",
+        "norm": "RMSNorm + QK-Norm",
+        "notes": "DeepStack 多层视觉特征融合 + Interleaved-MRoPE；支持视觉 Agent、GUI 操作、长视频与 OCR",
+        "notesEn": "DeepStack multi-level visual fusion + Interleaved-MRoPE; visual agent, GUI operation, long video and OCR."
+      },
+      "training": "视觉-语言联合预训练 + SFT + RL；提供 Instruct 与 Thinking 版本",
+      "trainingEn": "Joint vision-language pretraining + SFT + RL; Instruct and Thinking variants.",
+      "capabilities": "多模态推理、视觉 Agent、超长视频与文档理解显著增强",
+      "capabilitiesEn": "Strong multimodal reasoning, visual agents, ultra-long video and document understanding.",
+      "sources": ["https://arxiv.org/abs/2511.21631", "https://github.com/QwenLM/Qwen3-VL"]
     }
   ]
 }

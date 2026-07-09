@@ -4,6 +4,8 @@
   "org": "Anthropic",
   "openness": "closed",
   "homepage": "https://www.anthropic.com/claude",
+  "summary": "Anthropic 的闭源大模型系列，以 Constitutional AI 对齐、原生视觉、长上下文与长程自主 Agent 见长；架构内部细节始终未公开。",
+  "summaryEn": "Anthropic's closed LLM series, known for Constitutional AI alignment, native vision, long context and long-horizon autonomous agents; internal architecture details remain undisclosed.",
   "lastReviewed": "2026-07-09",
   "versions": [
     {
@@ -15,10 +17,13 @@
         "attention": "unknown",
         "tokenizer": "自研 BPE",
         "context": "200K",
-        "notes": "三档尺寸 (Haiku/Sonnet/Opus)，原生多模态（图像输入）；架构完全闭源"
+        "notes": "三档尺寸 (Haiku/Sonnet/Opus)，原生多模态（图像输入）；架构完全闭源",
+        "notesEn": "Three sizes (Haiku/Sonnet/Opus); natively multimodal (image input); architecture entirely closed."
       },
       "training": "预训练 + Constitutional AI + RLHF/RLAIF（细节未公开）",
+      "trainingEn": "Pretraining + Constitutional AI + RLHF/RLAIF (details undisclosed).",
       "capabilities": "多模态、长上下文、推理，建立 Haiku/Sonnet/Opus 三档命名",
+      "capabilitiesEn": "Multimodal, long context and reasoning; established the Haiku/Sonnet/Opus tier naming.",
       "sources": ["https://www.anthropic.com/news/claude-3-family"]
     },
     {
@@ -30,10 +35,13 @@
         "attention": "unknown",
         "tokenizer": "自研 BPE",
         "context": "200K",
-        "notes": "3.7 引入 extended thinking（可切换的深度推理）；computer use 能力"
+        "notes": "原生视觉；3.7 引入 extended thinking（可切换的深度推理）与 computer use 能力",
+        "notesEn": "Native vision; 3.7 adds extended thinking (toggleable deep reasoning) and computer-use capability."
       },
       "training": "预训练 + RLHF；3.7 引入混合推理训练",
+      "trainingEn": "Pretraining + RLHF; 3.7 introduced hybrid reasoning training.",
       "capabilities": "代码、Agent、computer use 大幅提升；3.7 加入可控深度思考",
+      "capabilitiesEn": "Major gains in coding, agents and computer use; 3.7 adds controllable deep thinking.",
       "sources": ["https://www.anthropic.com/news/claude-3-7-sonnet"]
     },
     {
@@ -45,14 +53,17 @@
         "attention": "unknown",
         "tokenizer": "自研 BPE",
         "context": "200K–1M",
-        "notes": "adaptive thinking、effort 参数、长上下文；架构参数未公开"
+        "notes": "原生视觉；adaptive thinking、effort 参数、长上下文；架构参数未公开",
+        "notesEn": "Native vision; adaptive thinking, an effort parameter and long context; architecture parameters undisclosed."
       },
       "training": "预训练 + Constitutional AI + 多阶段 RL；引入 adaptive thinking",
+      "trainingEn": "Pretraining + Constitutional AI + multi-stage RL; introduced adaptive thinking.",
       "capabilities": "长程 Agent、代码、知识工作全面提升；上下文扩展至 1M",
+      "capabilitiesEn": "Broad gains in long-horizon agents, coding and knowledge work; context extended to 1M.",
       "sources": ["https://www.anthropic.com/news"]
     },
     {
-      "name": "Claude Opus 4.7 / 4.8, Sonnet 5, Fable 5",
+      "name": "Claude Opus 4.7 / 4.8, Sonnet 5, Haiku 4.5, Fable 5",
       "released": "2026",
       "params": { "total": "unknown" },
       "architecture": {
@@ -60,10 +71,13 @@
         "attention": "unknown",
         "tokenizer": "自研 BPE（4.7 起更新分词器）",
         "context": "1M",
-        "notes": "adaptive thinking（默认，budget_tokens 移除）、effort 支持 low–max/xhigh、高分辨率视觉 (2576px)；Fable 5 为最强旗舰"
+        "notes": "原生高分辨率视觉 (2576px)；adaptive thinking（默认，budget_tokens 移除）、effort 支持 low–max/xhigh；模型 ID 为 claude-opus-4-8 / claude-sonnet-5 / claude-haiku-4-5 / claude-fable-5，Fable 5 为最强旗舰；架构内部完全闭源",
+        "notesEn": "Native high-resolution vision (2576px); adaptive thinking (default, budget_tokens removed) and effort from low to max/xhigh; model IDs claude-opus-4-8 / claude-sonnet-5 / claude-haiku-4-5 / claude-fable-5, with Fable 5 the top flagship; internal architecture entirely closed."
       },
       "training": "预训练 + Constitutional AI + 大规模 RL；面向长程自主 Agent 优化",
+      "trainingEn": "Pretraining + Constitutional AI + large-scale RL; optimized for long-horizon autonomous agents.",
       "capabilities": "长程自主 Agent、代码、知识工作达 SOTA；Fable 5 面向最难的推理与长程任务",
+      "capabilitiesEn": "SOTA long-horizon autonomous agents, coding and knowledge work; Fable 5 targets the hardest reasoning and long-horizon tasks.",
       "sources": ["https://platform.claude.com/docs/en/about-claude/models/overview"]
     }
   ]

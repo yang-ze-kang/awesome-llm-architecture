@@ -1,10 +1,19 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { data as vendors } from '../models.data'
+import { lang, initLang, pick } from './useLang'
 
 const props = defineProps<{ vendor: string }>()
 
+onMounted(initLang)
+
 const entry = computed(() => vendors.find((v) => v.slug === props.vendor))
+
+const t = computed(() =>
+  lang.value === 'en'
+    ? { arch: 'Arch:', ctx: ' context', train: 'Training:', caps: 'Capabilities:', src: 'Sources:', notFound: 'No data for vendor: ' }
+    : { arch: '架构:', ctx: ' context', train: '训练:', caps: '能力进化:', src: '来源:', notFound: '未找到厂商数据：' },
+)
 </script>
 
 <template>
@@ -20,16 +29,16 @@ const entry = computed(() => vendors.find((v) => v.slug === props.vendor))
           </span>
         </div>
         <p v-if="ver.architecture?.type || ver.architecture?.attention" class="ver-arch">
-          <strong>架构:</strong>
+          <strong>{{ t.arch }}</strong>
           <span v-if="ver.architecture.type">{{ ver.architecture.type }}</span>
           <span v-if="ver.architecture.attention"> · {{ ver.architecture.attention }}</span>
-          <span v-if="ver.architecture.context"> · {{ ver.architecture.context }} context</span>
+          <span v-if="ver.architecture.context"> · {{ ver.architecture.context }}{{ t.ctx }}</span>
         </p>
-        <p v-if="ver.training" class="ver-line"><strong>训练:</strong> {{ ver.training }}</p>
-        <p v-if="ver.capabilities" class="ver-line"><strong>能力进化:</strong> {{ ver.capabilities }}</p>
-        <p v-if="ver.architecture?.notes" class="ver-line ver-notes">{{ ver.architecture.notes }}</p>
+        <p v-if="pick(ver.training, ver.trainingEn)" class="ver-line"><strong>{{ t.train }}</strong> {{ pick(ver.training, ver.trainingEn) }}</p>
+        <p v-if="pick(ver.capabilities, ver.capabilitiesEn)" class="ver-line"><strong>{{ t.caps }}</strong> {{ pick(ver.capabilities, ver.capabilitiesEn) }}</p>
+        <p v-if="pick(ver.architecture?.notes, ver.architecture?.notesEn)" class="ver-line ver-notes">{{ pick(ver.architecture?.notes, ver.architecture?.notesEn) }}</p>
         <p v-if="ver.sources?.length" class="ver-sources">
-          来源:
+          {{ t.src }}
           <template v-for="(src, i) in ver.sources" :key="src">
             <a :href="src" target="_blank" rel="noopener">[{{ i + 1 }}]</a>
           </template>
@@ -37,7 +46,7 @@ const entry = computed(() => vendors.find((v) => v.slug === props.vendor))
       </div>
     </div>
   </div>
-  <p v-else>未找到厂商数据：{{ vendor }}</p>
+  <p v-else>{{ t.notFound }}{{ vendor }}</p>
 </template>
 
 <style scoped>

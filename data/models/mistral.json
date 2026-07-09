@@ -1,0 +1,162 @@
+{
+  "vendor": "Mistral",
+  "vendorZh": "Mistral AI",
+  "org": "Mistral AI（法国）",
+  "openness": "open",
+  "homepage": "https://mistral.ai/",
+  "summary": "法国 Mistral AI 的开放权重系列，以滑动窗口注意力起步、率先推出大规模开源 MoE（Mixtral），并覆盖多模态、代码与推理。",
+  "summaryEn": "France's Mistral AI open-weight series — pioneered sliding-window attention and the first large open MoE (Mixtral), spanning multimodal, code, and reasoning.",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "Mistral 7B",
+      "released": "2023-09",
+      "params": { "total": "7.3B" },
+      "architecture": {
+        "type": "Dense",
+        "attention": "GQA (32 query heads / 8 KV heads) + Sliding Window Attention (窗口 4096)",
+        "tokenizer": "SentencePiece BPE, 32k vocab",
+        "ffn": "SwiGLU (intermediate 14336)",
+        "layers": "32 layers",
+        "context": "8K (滑动窗口理论跨度可达 ~128K)",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "首创将滑动窗口注意力 (SWA) 与滚动缓冲 KV 缓存结合，7B 规模超越 Llama 2 13B",
+        "notesEn": "Combined sliding-window attention (SWA) with a rolling-buffer KV cache; 7B outperformed Llama 2 13B."
+      },
+      "training": "预训练开源基座；后续 Instruct 版本经 SFT 指令微调",
+      "trainingEn": "Open pretrained base; Instruct variants via SFT.",
+      "capabilities": "小模型高效能，奠定 Mistral 开源路线",
+      "capabilitiesEn": "Efficient small model that established the Mistral open-weight line.",
+      "sources": ["https://arxiv.org/abs/2310.06825", "https://mistral.ai/news/announcing-mistral-7b/"]
+    },
+    {
+      "name": "Mixtral 8x7B / 8x22B",
+      "released": "2023-12 / 2024-04",
+      "params": { "total": "8x7B: 46.7B / 8x22B: 141B", "active": "8x7B: 12.9B / 8x22B: 39B" },
+      "architecture": {
+        "type": "MoE (Sparse Mixture of Experts)",
+        "attention": "GQA + Sliding Window Attention",
+        "tokenizer": "SentencePiece BPE, 32k vocab",
+        "ffn": "SwiGLU 专家 FFN",
+        "moe": "每层 8 个专家，每 token 路由激活 2 个 (top-2 of 8)",
+        "layers": "32 layers",
+        "context": "32K (8x7B) / 64K (8x22B)",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "首个大规模开源稀疏 MoE 模型；8x22B 支持原生函数调用",
+        "notesEn": "First large-scale open sparse MoE; 8x22B added native function calling."
+      },
+      "training": "在 Mistral 稠密路线基础上扩展为稀疏 MoE；开放权重 (Apache 2.0)",
+      "trainingEn": "Sparse MoE extension of the dense line; open weights (Apache 2.0).",
+      "capabilities": "以约 13B/39B 激活参数达到远超同规模稠密模型的性能",
+      "capabilitiesEn": "Reaches performance far beyond similarly-active dense models via top-2 MoE.",
+      "sources": ["https://arxiv.org/abs/2401.04088", "https://mistral.ai/news/mixtral-of-experts/"]
+    },
+    {
+      "name": "Mistral Large 2 (2407 / 2411)",
+      "released": "2024-07 / 2024-11",
+      "params": { "total": "123B" },
+      "architecture": {
+        "type": "Dense",
+        "attention": "GQA",
+        "tokenizer": "Tekken (Tiktoken-based) BPE",
+        "ffn": "SwiGLU",
+        "context": "128K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "旗舰稠密模型，强化多语言、代码与函数调用；2411 改进系统提示与工具调用（Mistral Research License，开放权重非商用）",
+        "notesEn": "Flagship dense model with strong multilingual/code/function-calling; 2411 improved system-prompt and tool use (open weights under research license)."
+      },
+      "training": "大规模预训练 + 指令微调；强调减少幻觉与代码能力",
+      "trainingEn": "Large-scale pretraining + instruction tuning; focus on reduced hallucination and coding.",
+      "capabilities": "对标前沿闭源模型的通用与代码能力",
+      "capabilitiesEn": "Frontier-competitive general and coding ability.",
+      "sources": ["https://mistral.ai/news/mistral-large-2407/", "https://huggingface.co/mistralai/Mistral-Large-Instruct-2411"]
+    },
+    {
+      "name": "Pixtral 12B",
+      "released": "2024-09",
+      "params": { "total": "12B (LLM) + 400M (视觉编码器)" },
+      "architecture": {
+        "type": "Dense (多模态)",
+        "attention": "GQA (文本) + 2D RoPE (视觉编码器)",
+        "tokenizer": "Tekken BPE + 图像 patch token（含 image-break token）",
+        "ffn": "SwiGLU",
+        "context": "128K",
+        "posEmbed": "RoPE (文本) / 2D RoPE (视觉)",
+        "norm": "RMSNorm",
+        "notes": "基于 Mistral Nemo 12B 解码器，配全新 Pixtral-ViT 视觉编码器；支持原生分辨率与任意宽高比图像",
+        "notesEn": "Mistral Nemo 12B decoder plus a new Pixtral-ViT encoder; supports native-resolution, variable aspect-ratio images."
+      },
+      "training": "多模态预训练；视觉编码器从头训练",
+      "trainingEn": "Multimodal pretraining; vision encoder trained from scratch.",
+      "capabilities": "开源图文多模态，长上下文可交错多图",
+      "capabilitiesEn": "Open vision-language model with interleaved multi-image long context.",
+      "sources": ["https://arxiv.org/abs/2410.07073", "https://mistral.ai/news/pixtral-12b/"]
+    },
+    {
+      "name": "Mistral Small 3 / 3.1",
+      "released": "2025-01 / 2025-03",
+      "params": { "total": "24B" },
+      "architecture": {
+        "type": "Dense",
+        "attention": "GQA",
+        "tokenizer": "Tekken BPE",
+        "ffn": "SwiGLU",
+        "context": "128K (3.1)",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "低延迟稠密模型 (Apache 2.0)，性能对标 Llama 3.3 70B；3.1 增加多模态视觉理解并扩展上下文",
+        "notesEn": "Latency-optimized dense model (Apache 2.0) competitive with Llama 3.3 70B; 3.1 added vision and longer context."
+      },
+      "training": "预训练 + 指令微调，主打本地部署效率",
+      "trainingEn": "Pretraining + instruction tuning, optimized for local deployment.",
+      "capabilities": "小体量高吞吐，3.1 引入图像理解",
+      "capabilitiesEn": "Compact high-throughput model; 3.1 adds image understanding.",
+      "sources": ["https://mistral.ai/news/mistral-small-3/", "https://mistral.ai/news/mistral-small-3-1/"]
+    },
+    {
+      "name": "Codestral",
+      "released": "2024-05 (25.01 更新)",
+      "params": { "total": "22B" },
+      "architecture": {
+        "type": "Dense",
+        "attention": "GQA",
+        "tokenizer": "专用代码 BPE",
+        "ffn": "SwiGLU",
+        "context": "32K (25.01 扩至 256K)",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "代码专用模型，支持 80+ 编程语言与 FIM（fill-in-the-middle）填充补全",
+        "notesEn": "Code-specialized model covering 80+ languages with fill-in-the-middle (FIM) infilling."
+      },
+      "training": "以代码为主的预训练与微调",
+      "trainingEn": "Code-centric pretraining and fine-tuning.",
+      "capabilities": "代码生成/补全，低延迟 IDE 场景",
+      "capabilitiesEn": "Code generation/completion for low-latency IDE use.",
+      "sources": ["https://mistral.ai/news/codestral/", "https://mistral.ai/news/codestral-2501/"]
+    },
+    {
+      "name": "Magistral (Small / Medium)",
+      "released": "2025-06",
+      "params": { "total": "Small 24B / Medium unknown", "active": "unknown" },
+      "architecture": {
+        "type": "Dense (基于 Mistral Small 基座)",
+        "attention": "GQA",
+        "tokenizer": "Tekken BPE",
+        "ffn": "SwiGLU",
+        "context": "128K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "Mistral 首个推理模型系列，长思维链；Small 开放权重 (Apache 2.0)，Medium 为托管闭源",
+        "notesEn": "Mistral's first reasoning family with long CoT; Small is open (Apache 2.0), Medium is hosted/closed."
+      },
+      "training": "在基座上自建 RL 栈（高效 GRPO）从零训练推理，而非蒸馏现有推理模型",
+      "trainingEn": "Reasoning trained via an in-house RL stack (efficient GRPO) from scratch, not distilled.",
+      "capabilities": "透明可追溯的多步推理，数学/代码链式思考",
+      "capabilitiesEn": "Transparent multi-step reasoning for math and code.",
+      "sources": ["https://arxiv.org/abs/2506.10910", "https://mistral.ai/news/magistral/", "https://huggingface.co/mistralai/Magistral-Small-2506"]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "vendor": "GLM",
+  "vendorZh": "智谱 GLM",
+  "org": "智谱 AI / Zhipu AI（清华 THUDM 系）",
+  "openness": "partial",
+  "homepage": "https://github.com/zai-org",
+  "summary": "智谱 GLM 系列，从 ChatGLM/GLM-130B 演进到 GLM-4 与 GLM-4.5/4.6 MoE，兼有开放权重小模型与多模态、推理变体。",
+  "summaryEn": "Zhipu's GLM series — from ChatGLM/GLM-130B to GLM-4 and the GLM-4.5/4.6 MoE, mixing open small models with multimodal and reasoning variants.",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "GLM-4 / GLM-4-9B",
+      "released": "2024-06",
+      "params": { "total": "GLM-4-9B: 9B（旗舰 GLM-4 闭源，规模未公开）" },
+      "architecture": {
+        "type": "Dense",
+        "attention": "GQA",
+        "tokenizer": "BPE, 约 151k vocab",
+        "ffn": "SwiGLU",
+        "context": "128K（GLM-4-9B-Chat-1M 达 1M）",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "沿袭 GLM 自回归填空预训练思路；GLM-4-9B 开放权重，支持多语言与工具调用",
+        "notesEn": "Inherits GLM autoregressive blank-infilling pretraining; GLM-4-9B is open-weight with multilingual and tool use."
+      },
+      "training": "大规模多语言预训练 + SFT + RLHF；All Tools 智能体能力",
+      "trainingEn": "Large multilingual pretraining + SFT + RLHF; All-Tools agent capability.",
+      "capabilities": "开源 9B 达到强通用与长上下文能力",
+      "capabilitiesEn": "Strong general and long-context ability at 9B open scale.",
+      "sources": ["https://arxiv.org/abs/2406.12793", "https://huggingface.co/zai-org/glm-4-9b"]
+    },
+    {
+      "name": "GLM-4V-9B",
+      "released": "2024-06",
+      "params": { "total": "13B（含视觉模块）" },
+      "architecture": {
+        "type": "Dense (多模态)",
+        "attention": "GQA + 视觉编码器",
+        "tokenizer": "BPE + 图像 token",
+        "ffn": "SwiGLU",
+        "context": "8K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "基于 GLM-4-9B 的图文多模态版本，支持高分辨率（1120x1120）中英双语视觉理解",
+        "notesEn": "Vision-language variant of GLM-4-9B supporting high-resolution (1120x1120) bilingual image understanding."
+      },
+      "training": "在语言模型基础上进行多模态对齐训练",
+      "trainingEn": "Multimodal alignment on top of the language model.",
+      "capabilities": "开源图文理解，OCR 与图表解析",
+      "capabilitiesEn": "Open vision-language understanding with OCR and chart parsing.",
+      "sources": ["https://huggingface.co/zai-org/glm-4v-9b", "https://arxiv.org/abs/2406.12793"]
+    },
+    {
+      "name": "GLM-4.5 / GLM-4.5-Air",
+      "released": "2025-07",
+      "params": { "total": "355B / Air 106B", "active": "32B / Air 12B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "GQA + partial RoPE + QK-Norm（注意力头数相对偏多以增强推理）",
+        "tokenizer": "BPE",
+        "ffn": "细粒度 MoE 专家 + 共享专家",
+        "moe": "sigmoid 门控 top-k 路由，采用无损负载均衡（loss-free bias）",
+        "context": "128K",
+        "posEmbed": "partial RoPE",
+        "norm": "RMSNorm + QK-Norm",
+        "notes": "ARC（Agentic/Reasoning/Coding）基座；较 DeepSeek-V3/Qwen 减小隐藏维度、加深层数以增强推理；含 MTP 层用于投机解码",
+        "notesEn": "ARC (Agentic/Reasoning/Coding) foundation; narrower/deeper than DeepSeek-V3/Qwen for reasoning; includes an MTP layer for speculative decoding."
+      },
+      "training": "大规模预训练 + 面向智能体/推理/代码的多阶段后训练与 RL；混合推理（思考/非思考）模式",
+      "trainingEn": "Large pretraining + multi-stage post-training and RL for agentic/reasoning/coding; hybrid thinking/non-thinking modes.",
+      "capabilities": "开源 MoE 第一梯队，智能体与代码能力突出",
+      "capabilitiesEn": "Top-tier open MoE with strong agentic and coding ability.",
+      "sources": ["https://arxiv.org/abs/2508.06471", "https://z.ai/blog/glm-4.5", "https://huggingface.co/zai-org/GLM-4.5"]
+    },
+    {
+      "name": "GLM-4.6",
+      "released": "2025-09",
+      "params": { "total": "355B", "active": "32B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "GQA + partial RoPE + QK-Norm",
+        "tokenizer": "BPE",
+        "ffn": "细粒度 MoE + 共享专家",
+        "moe": "top-k 路由 + 无损负载均衡",
+        "context": "200K",
+        "posEmbed": "partial RoPE",
+        "norm": "RMSNorm + QK-Norm",
+        "notes": "GLM-4.5 的继任者，沿用 MoE + MTP + QK-Norm 架构，扩展上下文至约 200K 并强化代码与智能体表现",
+        "notesEn": "Successor to GLM-4.5 keeping the MoE + MTP + QK-Norm design; extends context to ~200K and refines coding/agentic performance."
+      },
+      "training": "在 GLM-4.5 基础上继续后训练与 RL 优化",
+      "trainingEn": "Continued post-training and RL refinement over GLM-4.5.",
+      "capabilities": "更长上下文、更强代码与智能体能力",
+      "capabilitiesEn": "Longer context with stronger coding and agentic ability.",
+      "sources": ["https://huggingface.co/docs/transformers/en/model_doc/glm4_moe", "https://arxiv.org/abs/2508.06471"]
+    },
+    {
+      "name": "GLM-4.1V-9B-Thinking / GLM-4.5V",
+      "released": "2025-07 / 2025-08",
+      "params": { "total": "4.1V: 9B / 4.5V: 106B", "active": "4.5V: 12B" },
+      "architecture": {
+        "type": "Dense (4.1V) / MoE (4.5V)，多模态推理",
+        "attention": "GQA + 视觉编码器",
+        "tokenizer": "BPE + 图像/视频 token",
+        "ffn": "SwiGLU / MoE",
+        "context": "unknown",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "多模态推理模型，长思维链；4.5V 基于 GLM-4.5-Air MoE 基座，支持图像/视频/文档",
+        "notesEn": "Multimodal reasoning models with long CoT; 4.5V builds on the GLM-4.5-Air MoE base, handling image/video/documents."
+      },
+      "training": "多模态预训练 + 可扩展强化学习 (RL)",
+      "trainingEn": "Multimodal pretraining + scalable reinforcement learning.",
+      "capabilities": "多模态链式推理，图表/视频/GUI 理解",
+      "capabilitiesEn": "Multimodal chain-of-thought over charts, video, and GUIs.",
+      "sources": ["https://arxiv.org/abs/2507.01006", "https://github.com/zai-org/GLM-V", "https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking"]
+    }
+  ]
+}

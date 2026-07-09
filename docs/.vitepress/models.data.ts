@@ -16,9 +16,12 @@ export interface ArchInfo {
   tokenizer?: string
   ffn?: string
   moe?: string
+  layers?: string
   context?: string
   posEmbed?: string
+  norm?: string
   notes?: string
+  notesEn?: string
 }
 
 export interface Version {
@@ -27,7 +30,9 @@ export interface Version {
   params?: { total?: string; active?: string }
   architecture: ArchInfo
   training?: string
+  trainingEn?: string
   capabilities?: string
+  capabilitiesEn?: string
   sources?: string[]
 }
 
@@ -37,6 +42,8 @@ export interface VendorData {
   org: string
   openness: 'open' | 'closed' | 'partial'
   homepage?: string
+  summary?: string
+  summaryEn?: string
   lastReviewed?: string
   versions: Version[]
   slug: string

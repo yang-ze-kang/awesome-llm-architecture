@@ -1,17 +1,27 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { data as vendors } from '../models.data'
+import { lang, initLang } from './useLang'
 
-const opennessLabel: Record<string, string> = {
-  open: '开源',
-  closed: '闭源',
-  partial: '部分开源',
-}
+onMounted(initLang)
+
+const opennessLabel = computed<Record<string, string>>(() =>
+  lang.value === 'en'
+    ? { open: 'Open', closed: 'Closed', partial: 'Partial' }
+    : { open: '开源', closed: '闭源', partial: '部分开源' },
+)
+
+const h = computed(() =>
+  lang.value === 'en'
+    ? { vendor: 'Vendor', latest: 'Latest version', params: 'Params', type: 'Type', attn: 'Attention', open: 'Openness' }
+    : { vendor: '厂商 / Vendor', latest: '最新代表版本', params: '参数量', type: '类型', attn: 'Attention', open: '开源' },
+)
 
 // One row per latest version of each vendor for the home overview.
 const rows = computed(() =>
   vendors.map((v) => {
     const latest = v.versions[v.versions.length - 1]
+    const activeLabel = lang.value === 'en' ? 'active' : '激活'
     return {
       slug: v.slug,
       vendor: v.vendor,
@@ -19,7 +29,7 @@ const rows = computed(() =>
       openness: v.openness,
       latestName: latest?.name ?? '—',
       params: latest?.params?.total
-        ? latest.params.total + (latest.params.active ? ` (激活 ${latest.params.active})` : '')
+        ? latest.params.total + (latest.params.active ? ` (${activeLabel} ${latest.params.active})` : '')
         : '—',
       type: latest?.architecture?.type ?? '—',
       attention: latest?.architecture?.attention ?? '—',
@@ -33,12 +43,12 @@ const rows = computed(() =>
     <table class="overview-table">
       <thead>
         <tr>
-          <th>厂商 / Vendor</th>
-          <th>最新代表版本</th>
-          <th>参数量</th>
-          <th>类型</th>
-          <th>Attention</th>
-          <th>开源</th>
+          <th>{{ h.vendor }}</th>
+          <th>{{ h.latest }}</th>
+          <th>{{ h.params }}</th>
+          <th>{{ h.type }}</th>
+          <th>{{ h.attn }}</th>
+          <th>{{ h.open }}</th>
         </tr>
       </thead>
       <tbody>

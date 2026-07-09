@@ -21,6 +21,6 @@ title: LLM 架构演进图鉴
 
 | 开源 | 部分开源 | 闭源（仅公开信息） |
 | --- | --- | --- |
-| Qwen、DeepSeek | Seed（字节）、Kimi（月之暗面）、MiniMax | ChatGPT（OpenAI）、Claude（Anthropic） |
+| Qwen、DeepSeek、Llama（Meta）、Mistral | Seed（字节）、Kimi（月之暗面）、MiniMax、GLM（智谱）、Grok（xAI） | ChatGPT（OpenAI）、Claude（Anthropic）、Gemini（Google） |
 
 欢迎通过 PR 补充新模型或修订数据 —— 每个厂商对应 `data/models/<vendor>.json` 一个文件。

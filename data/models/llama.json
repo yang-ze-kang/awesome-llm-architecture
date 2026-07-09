@@ -1,0 +1,99 @@
+{
+  "vendor": "Llama",
+  "vendorZh": "Meta Llama",
+  "org": "Meta",
+  "openness": "open",
+  "homepage": "https://www.llama.com/",
+  "summary": "Meta 开源的 Llama 系列，Dense 与 MoE 并行，推动开源社区标准。",
+  "summaryEn": "Meta's open Llama series — the de-facto open-weight baseline.",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "Llama 2",
+      "released": "2023-07",
+      "params": { "total": "7B / 13B / 70B" },
+      "architecture": {
+        "type": "Dense",
+        "attention": "GQA (仅 34B/70B) / MHA",
+        "tokenizer": "SentencePiece BPE, 32k vocab",
+        "ffn": "SwiGLU",
+        "layers": "70B: 80 layers",
+        "context": "4K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "开源可商用，70B 引入 GQA；奠定后续 Llama 架构基线",
+        "notesEn": "Open and commercially usable; 70B introduced GQA, setting the later Llama baseline."
+      },
+      "training": "预训练约 2T tokens；SFT + RLHF (PPO)",
+      "trainingEn": "~2T tokens pretraining; SFT + RLHF (PPO).",
+      "capabilities": "首个大规模开源可商用对话模型",
+      "capabilitiesEn": "First large-scale open, commercially usable chat model.",
+      "sources": ["https://arxiv.org/abs/2307.09288"]
+    },
+    {
+      "name": "Llama 3 / 3.1",
+      "released": "2024-04 / 2024-07",
+      "params": { "total": "8B / 70B / 405B" },
+      "architecture": {
+        "type": "Dense",
+        "attention": "GQA",
+        "tokenizer": "tiktoken-based BPE, 128k vocab",
+        "ffn": "SwiGLU",
+        "layers": "405B: 126 layers",
+        "context": "128K (3.1)",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "3.1 405B 为当时最大开源 Dense 模型；词表由 32k 扩至 128k",
+        "notesEn": "3.1 405B was the largest open dense model at release; vocab grew 32k→128k."
+      },
+      "training": "预训练约 15T tokens；SFT + DPO",
+      "trainingEn": "~15T tokens pretraining; SFT + DPO.",
+      "capabilities": "多语言、代码、长上下文全面提升",
+      "capabilitiesEn": "Broad gains in multilingual, code, and long context.",
+      "sources": ["https://ai.meta.com/blog/meta-llama-3-1/", "https://arxiv.org/abs/2407.21783"]
+    },
+    {
+      "name": "Llama 3.2 Vision (视觉多模态)",
+      "released": "2024-09",
+      "params": { "total": "11B / 90B" },
+      "architecture": {
+        "type": "Dense (视觉语言模型)",
+        "attention": "GQA + 交叉注意力 (视觉适配器)",
+        "tokenizer": "tiktoken-based BPE, 128k vocab",
+        "ffn": "SwiGLU",
+        "context": "128K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "在 Llama 3.1 (8B/70B) 上冻结文本权重，加装图像编码器 + 交叉注意力适配器；纯文本能力不退化",
+        "notesEn": "Frozen Llama 3.1 (8B/70B) text weights plus an image encoder and cross-attention adapter; text ability preserved."
+      },
+      "training": "图像适配器训练，文本权重冻结；SFT + RLHF",
+      "trainingEn": "Image-adapter training with frozen text weights; SFT + RLHF.",
+      "capabilities": "图像理解、图表/文档问答、视觉推理",
+      "capabilitiesEn": "Image understanding, chart/document QA, visual reasoning.",
+      "sources": ["https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/", "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md"]
+    },
+    {
+      "name": "Llama 4 (Scout / Maverick)",
+      "released": "2025-04",
+      "params": { "total": "Scout 109B / Maverick 400B", "active": "17B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "GQA + iRoPE (交错，部分层无位置编码)",
+        "tokenizer": "BPE",
+        "ffn": "MoE + 共享专家",
+        "moe": "Maverick: 128 routed experts, 1 active + 共享专家",
+        "context": "Scout 10M / Maverick 1M",
+        "posEmbed": "iRoPE (interleaved RoPE + NoPE)",
+        "norm": "RMSNorm",
+        "notes": "首个原生多模态 (early fusion) 的 Llama；超长上下文 10M",
+        "notesEn": "First natively multimodal (early-fusion) Llama; up to 10M context."
+      },
+      "training": "多模态预训练，MoE 架构；SFT + 在线 RL + DPO",
+      "trainingEn": "Multimodal pretraining (MoE); SFT + online RL + DPO.",
+      "capabilities": "原生图文多模态、超长上下文、MoE 高效推理",
+      "capabilitiesEn": "Native multimodal, ultra-long context, efficient MoE inference.",
+      "sources": ["https://ai.meta.com/blog/llama-4-multimodal-intelligence/"]
+    }
+  ]
+}

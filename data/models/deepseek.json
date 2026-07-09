@@ -4,6 +4,8 @@
   "org": "DeepSeek (幻方量化)",
   "openness": "open",
   "homepage": "https://github.com/deepseek-ai",
+  "summary": "深度求索开源 MoE 路线的引领者，首创 MLA 与 aux-loss-free 负载均衡，V3/R1/V3.2 持续刷新开源上限。",
+  "summaryEn": "DeepSeek pioneered the open MoE path — inventor of MLA and aux-loss-free balancing; V3/R1/V3.2 keep raising the open-weight bar.",
   "lastReviewed": "2026-07-09",
   "versions": [
     {
@@ -16,12 +18,17 @@
         "tokenizer": "BBPE, 100k vocab",
         "ffn": "DeepSeekMoE (细粒度专家 + 共享专家)",
         "moe": "160 experts, 6 active + 2 共享专家",
+        "layers": "60 layers",
         "context": "128K",
         "posEmbed": "RoPE (解耦 RoPE 用于 MLA)",
-        "notes": "首创 MLA，通过低秩 KV 压缩大幅降低推理显存"
+        "norm": "RMSNorm",
+        "notes": "首创 MLA，通过低秩 KV 压缩大幅降低推理显存",
+        "notesEn": "Introduced MLA — low-rank KV compression drastically cuts inference memory."
       },
       "training": "预训练 8.1T tokens；MLA + DeepSeekMoE 显著降低训练成本",
+      "trainingEn": "8.1T tokens pretraining; MLA + DeepSeekMoE sharply reduce training cost.",
       "capabilities": "以极低成本达到强性能，开启 MLA/MoE 路线",
+      "capabilitiesEn": "Strong performance at very low cost; launched the MLA/MoE path.",
       "sources": ["https://arxiv.org/abs/2405.04434"]
     },
     {
@@ -34,12 +41,17 @@
         "tokenizer": "BBPE, 128k vocab",
         "ffn": "DeepSeekMoE + 无辅助损失负载均衡 (aux-loss-free)",
         "moe": "256 routed experts, 8 active + 1 共享专家",
+        "layers": "61 layers",
         "context": "128K",
         "posEmbed": "RoPE",
-        "notes": "MTP (Multi-Token Prediction) 训练目标；FP8 混合精度训练"
+        "norm": "RMSNorm",
+        "notes": "MTP (Multi-Token Prediction) 训练目标；FP8 混合精度训练",
+        "notesEn": "Multi-Token Prediction objective; FP8 mixed-precision training."
       },
       "training": "预训练 14.8T tokens；FP8 训练，训练成本约 278 万 GPU 小时；MTP + 无辅助损失均衡",
+      "trainingEn": "14.8T tokens; FP8 training (~2.78M GPU-hours); MTP + aux-loss-free balancing.",
       "capabilities": "开源模型第一梯队，代码/数学/推理全面对标顶级闭源模型",
+      "capabilitiesEn": "Top-tier open model rivaling leading closed models in code/math/reasoning.",
       "sources": ["https://arxiv.org/abs/2412.19437", "https://github.com/deepseek-ai/DeepSeek-V3"]
     },
     {
@@ -52,13 +64,85 @@
         "tokenizer": "BBPE, 128k vocab",
         "ffn": "DeepSeekMoE",
         "moe": "256 routed experts, 8 active + 1 共享专家",
+        "layers": "61 layers",
         "context": "128K",
         "posEmbed": "RoPE",
-        "notes": "推理模型，思维链 (long CoT)"
+        "norm": "RMSNorm",
+        "notes": "推理模型，思维链 (long CoT)",
+        "notesEn": "Reasoning model with long chain-of-thought."
       },
       "training": "在 V3-Base 上纯 RL (GRPO) 激发推理 (R1-Zero)，再冷启动 SFT + 多阶段 RL；蒸馏到 Qwen/Llama 小模型",
+      "trainingEn": "Pure RL (GRPO) on V3-Base to elicit reasoning (R1-Zero), then cold-start SFT + multi-stage RL; distilled into small Qwen/Llama models.",
       "capabilities": "大规模 RL 涌现长链推理，数学/代码推理对标 o1；开源推理模型标杆",
+      "capabilitiesEn": "Large-scale RL yields emergent long-CoT reasoning rivaling o1; the open reasoning benchmark.",
       "sources": ["https://arxiv.org/abs/2501.12948", "https://github.com/deepseek-ai/DeepSeek-R1"]
+    },
+    {
+      "name": "DeepSeek-VL2 (视觉多模态)",
+      "released": "2024-12",
+      "params": { "total": "Tiny 3B / Small 16B / VL2 27B", "active": "1.0B / 2.8B / 4.5B" },
+      "architecture": {
+        "type": "MoE (视觉语言模型)",
+        "attention": "MLA",
+        "tokenizer": "BBPE",
+        "ffn": "DeepSeekMoE",
+        "context": "4K–8K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "基于 DeepSeekMoE-V2 语言模型 + SigLIP 动态切片视觉编码器；三档 tiny/small/base",
+        "notesEn": "DeepSeekMoE-V2 LLM + SigLIP dynamic-tiling vision encoder; tiny/small/base sizes."
+      },
+      "training": "视觉-语言联合预训练 + SFT；动态分辨率切片处理高分辨率图像",
+      "trainingEn": "Joint vision-language pretraining + SFT; dynamic tiling for high-resolution images.",
+      "capabilities": "视觉问答、文档/图表/OCR 理解、视觉定位",
+      "capabilitiesEn": "Visual QA, document/chart/OCR understanding, visual grounding.",
+      "sources": ["https://arxiv.org/abs/2412.10302", "https://github.com/deepseek-ai/DeepSeek-VL2"]
+    },
+    {
+      "name": "DeepSeek-V3.1",
+      "released": "2025-08",
+      "params": { "total": "671B", "active": "37B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "MLA",
+        "tokenizer": "BBPE, 128k vocab",
+        "ffn": "DeepSeekMoE + aux-loss-free",
+        "moe": "256 routed experts, 8 active + 1 共享专家",
+        "layers": "61 layers",
+        "context": "128K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "首个混合推理模型，单模型支持 thinking / non-thinking；引入 UE8M0 FP8 scale 格式（面向国产芯片）",
+        "notesEn": "First hybrid model: one model supports thinking / non-thinking; adds UE8M0 FP8 scale format (for domestic chips)."
+      },
+      "training": "在 V3 基础上继续训练 + 长上下文扩展；混合思考后训练",
+      "trainingEn": "Continued training on V3 + long-context extension; hybrid-thinking post-training.",
+      "capabilities": "单模型融合对话与推理，基准超越 R1，工具/Agent 能力增强",
+      "capabilitiesEn": "One model merges chat and reasoning, beating R1 on benchmarks; better tool/agent use.",
+      "sources": ["https://api-docs.deepseek.com/news/news250821", "https://huggingface.co/deepseek-ai/DeepSeek-V3.1"]
+    },
+    {
+      "name": "DeepSeek-V3.2-Exp",
+      "released": "2025-09",
+      "params": { "total": "671B", "active": "37B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "DSA (DeepSeek Sparse Attention，基于 MLA)",
+        "tokenizer": "BBPE, 128k vocab",
+        "ffn": "DeepSeekMoE + aux-loss-free",
+        "moe": "256 routed experts, 8 active + 1 共享专家",
+        "layers": "61 layers",
+        "context": "128K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "实验版：引入 DeepSeek 稀疏注意力 (DSA)，用 lightning indexer 选择相关 token，大幅降低长上下文成本；基于 V3.1-Terminus",
+        "notesEn": "Experimental: DeepSeek Sparse Attention (DSA) uses a lightning indexer to pick relevant tokens, cutting long-context cost; built on V3.1-Terminus."
+      },
+      "training": "在 V3.1-Terminus 基础上引入稀疏注意力继续训练",
+      "trainingEn": "Continued training on V3.1-Terminus with sparse attention.",
+      "capabilities": "长上下文推理效率大幅提升，能力与 V3.1 持平并显著降本",
+      "capabilitiesEn": "Much better long-context efficiency at parity with V3.1, at markedly lower cost.",
+      "sources": ["https://api-docs.deepseek.com/news/news250929", "https://github.com/deepseek-ai/DeepSeek-V3.2-Exp"]
     }
   ]
 }

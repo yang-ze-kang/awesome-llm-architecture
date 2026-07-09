@@ -1,10 +1,19 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { data as vendors } from '../models.data'
+import { lang, initLang } from './useLang'
 
 const props = defineProps<{ vendor: string }>()
 
+onMounted(initLang)
+
 const entry = computed(() => vendors.find((v) => v.slug === props.vendor))
+
+const h = computed(() =>
+  lang.value === 'en'
+    ? { ver: 'Version', params: 'Params (total / active)', type: 'Type', attn: 'Attention', tok: 'Tokenizer', ffn: 'FFN', moe: 'MoE', layers: 'Layers', ctx: 'Context', pos: 'Pos. Embed', norm: 'Norm', notFound: 'No data for vendor: ' }
+    : { ver: '版本 / Version', params: '参数量 (总/激活)', type: '类型', attn: 'Attention', tok: 'Tokenizer', ffn: 'FFN', moe: 'MoE', layers: '层数', ctx: 'Context', pos: '位置编码', norm: '归一化', notFound: '未找到厂商数据：' },
+)
 </script>
 
 <template>
@@ -12,15 +21,17 @@ const entry = computed(() => vendors.find((v) => v.slug === props.vendor))
     <table class="arch-table">
       <thead>
         <tr>
-          <th>版本 / Version</th>
-          <th>参数量 (总/激活)</th>
-          <th>类型</th>
-          <th>Attention</th>
-          <th>Tokenizer</th>
-          <th>FFN</th>
-          <th>MoE</th>
-          <th>Context</th>
-          <th>位置编码</th>
+          <th>{{ h.ver }}</th>
+          <th>{{ h.params }}</th>
+          <th>{{ h.type }}</th>
+          <th>{{ h.attn }}</th>
+          <th>{{ h.tok }}</th>
+          <th>{{ h.ffn }}</th>
+          <th>{{ h.moe }}</th>
+          <th>{{ h.layers }}</th>
+          <th>{{ h.ctx }}</th>
+          <th>{{ h.pos }}</th>
+          <th>{{ h.norm }}</th>
         </tr>
       </thead>
       <tbody>
@@ -39,13 +50,15 @@ const entry = computed(() => vendors.find((v) => v.slug === props.vendor))
           <td>{{ ver.architecture.tokenizer || '—' }}</td>
           <td>{{ ver.architecture.ffn || '—' }}</td>
           <td>{{ ver.architecture.moe || '—' }}</td>
+          <td>{{ ver.architecture.layers || '—' }}</td>
           <td>{{ ver.architecture.context || '—' }}</td>
           <td>{{ ver.architecture.posEmbed || '—' }}</td>
+          <td>{{ ver.architecture.norm || '—' }}</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p v-else>未找到厂商数据：{{ vendor }}</p>
+  <p v-else>{{ h.notFound }}{{ vendor }}</p>
 </template>
 
 <style scoped>

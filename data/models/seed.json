@@ -4,6 +4,8 @@
   "org": "字节跳动 (ByteDance)",
   "openness": "partial",
   "homepage": "https://seed.bytedance.com/",
+  "summary": "字节跳动 Seed 团队，闭源豆包 (Doubao) 与开源 Seed-OSS 并行，Seed1.6 引入深度思考与多模态。",
+  "summaryEn": "ByteDance's Seed team — closed Doubao alongside open Seed-OSS; Seed1.6 adds deep thinking and multimodality.",
   "lastReviewed": "2026-07-09",
   "versions": [
     {
@@ -15,10 +17,13 @@
         "attention": "unknown",
         "tokenizer": "unknown",
         "context": "32K–256K (不同版本)",
-        "notes": "豆包主力闭源对话模型，架构细节未公开"
+        "notes": "豆包主力闭源对话模型，架构细节未公开",
+        "notesEn": "Doubao's main closed chat model; architecture undisclosed."
       },
       "training": "大规模预训练 + RLHF（细节未公开）",
+      "trainingEn": "Large-scale pretraining + RLHF (details undisclosed).",
       "capabilities": "中文对话、长文本、多模态版本",
+      "capabilitiesEn": "Chinese chat, long text, with multimodal variants.",
       "sources": ["https://www.volcengine.com/product/doubao"]
     },
     {
@@ -28,15 +33,19 @@
       "architecture": {
         "type": "Dense",
         "attention": "GQA",
-        "tokenizer": "BPE",
+        "tokenizer": "BPE, 155k vocab",
         "ffn": "SwiGLU",
         "context": "512K",
         "posEmbed": "RoPE",
-        "notes": "Seed 团队开源的 Dense 模型，原生超长 512K 上下文；可控 thinking budget"
+        "norm": "RMSNorm",
+        "notes": "Seed 团队开源的 Dense 模型，原生超长 512K 上下文；可控 thinking budget",
+        "notesEn": "Seed's open dense model with native 512K context and controllable thinking budget."
       },
       "training": "预训练约 12T tokens；支持推理预算控制",
+      "trainingEn": "~12T tokens pretraining; supports thinking-budget control.",
       "capabilities": "长上下文、推理、Agent，开源可商用",
-      "sources": ["https://github.com/ByteDance-Seed/seed-oss"]
+      "capabilitiesEn": "Long context, reasoning and agents; open and commercially usable.",
+      "sources": ["https://github.com/ByteDance-Seed/seed-oss", "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"]
     },
     {
       "name": "Seed1.5 / Seed1.6 (Doubao 1.5/1.6)",
@@ -47,11 +56,14 @@
         "attention": "unknown",
         "tokenizer": "unknown",
         "context": "长上下文（256K 级）",
-        "notes": "闭源旗舰，MoE 架构；含深度思考（thinking）模式与多模态版本"
+        "notes": "闭源旗舰，MoE 架构；含深度思考（thinking）模式与多模态版本",
+        "notesEn": "Closed flagship MoE with a deep-thinking mode and multimodal variants."
       },
       "training": "大规模预训练 + 多阶段 RL；引入深度思考能力",
+      "trainingEn": "Large-scale pretraining + multi-stage RL; adds deep-thinking capability.",
       "capabilities": "推理、代码、多模态、深度思考模式",
-      "sources": ["https://seed.bytedance.com/"]
+      "capabilitiesEn": "Reasoning, code, multimodality and a deep-thinking mode.",
+      "sources": ["https://seed.bytedance.com/", "https://seed.bytedance.com/en/blog/introduction-to-techniques-used-in-seed1-6"]
     }
   ]
 }

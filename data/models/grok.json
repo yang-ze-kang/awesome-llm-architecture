@@ -1,0 +1,119 @@
+{
+  "vendor": "Grok",
+  "vendorZh": "Grok",
+  "org": "xAI",
+  "openness": "partial",
+  "homepage": "https://x.ai/",
+  "summary": "xAI 的 Grok 系列，从开放权重的 314B MoE (Grok-1) 起步，逐步转向闭源，并演进到多模态与推理模型 (Grok-3/4)。",
+  "summaryEn": "xAI's Grok series — from the open-weight 314B MoE (Grok-1) toward closed models, evolving into multimodal and reasoning models (Grok-3/4).",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "Grok-1",
+      "released": "2024-03",
+      "params": { "total": "314B", "active": "约 79B (top-2)" },
+      "architecture": {
+        "type": "MoE (Sparse Mixture of Experts)",
+        "attention": "GQA (48 query heads / 8 KV heads)",
+        "tokenizer": "SentencePiece, 131072 vocab",
+        "ffn": "专家 FFN",
+        "moe": "8 个专家，每 token 激活 2 个 (top-2 of 8)",
+        "layers": "64 layers",
+        "context": "8192",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "隐藏维度 8192；开放权重 (Apache 2.0)，为 2023-10 预训练基座、未做对话微调",
+        "notesEn": "8192 embedding dim; open weights (Apache 2.0), a raw Oct-2023 pretrained base without dialogue fine-tuning."
+      },
+      "training": "自研预训练；开放权重与架构代码",
+      "trainingEn": "In-house pretraining; open weights and architecture code.",
+      "capabilities": "当时最大的开放权重 MoE 基座模型",
+      "capabilitiesEn": "Largest open-weight MoE base model at release.",
+      "sources": ["https://github.com/xai-org/grok-1", "https://x.ai/news/grok-os"]
+    },
+    {
+      "name": "Grok-1.5 / 1.5V",
+      "released": "2024-03 / 2024-04",
+      "params": { "total": "unknown", "active": "unknown" },
+      "architecture": {
+        "type": "unknown（闭源，推测沿用 MoE）",
+        "attention": "unknown",
+        "tokenizer": "unknown",
+        "ffn": "unknown",
+        "context": "128K",
+        "posEmbed": "unknown",
+        "norm": "unknown",
+        "notes": "闭源；1.5 提升推理与长上下文 (128K)，1.5V 增加视觉多模态（首个 Grok 视觉模型）",
+        "notesEn": "Closed; 1.5 improved reasoning and long context (128K), 1.5V added vision (first multimodal Grok)."
+      },
+      "training": "unknown",
+      "trainingEn": "unknown",
+      "capabilities": "长上下文与初步多模态（图像、图表、文档理解）",
+      "capabilitiesEn": "Long context and initial multimodal image/chart/document understanding.",
+      "sources": ["https://x.ai/news/grok-1.5", "https://x.ai/news/grok-1.5v"]
+    },
+    {
+      "name": "Grok-2",
+      "released": "2024-08（权重 2025-08 开放）",
+      "params": { "total": "unknown", "active": "unknown" },
+      "architecture": {
+        "type": "MoE（xAI 于 2025-08 开放权重，官方未发布完整架构文档）",
+        "attention": "unknown",
+        "tokenizer": "unknown",
+        "ffn": "unknown",
+        "context": "128K",
+        "posEmbed": "unknown",
+        "norm": "unknown",
+        "notes": "2025-08 以 “Grok 2.5” 开放权重上线 Hugging Face；具体层数/专家配置未由官方公布",
+        "notesEn": "Weights opened (as \"Grok 2.5\") on Hugging Face in Aug 2025; exact layer/expert config not officially disclosed."
+      },
+      "training": "unknown",
+      "trainingEn": "unknown",
+      "capabilities": "通用能力与多模态较 Grok-1.5 提升",
+      "capabilitiesEn": "Improved general and multimodal ability over Grok-1.5.",
+      "sources": ["https://huggingface.co/xai-org/grok-2", "https://x.ai/news/grok-2"]
+    },
+    {
+      "name": "Grok-3",
+      "released": "2025-02",
+      "params": { "total": "unknown", "active": "unknown" },
+      "architecture": {
+        "type": "unknown（闭源）",
+        "attention": "unknown",
+        "tokenizer": "unknown",
+        "ffn": "unknown",
+        "context": "unknown",
+        "posEmbed": "unknown",
+        "norm": "unknown",
+        "notes": "闭源推理模型家族，含 Think / Big Brain 模式；在 Colossus 超算（约 20 万 GPU）上训练",
+        "notesEn": "Closed reasoning family with Think / Big Brain modes; trained on the Colossus supercluster (~200k GPUs)."
+      },
+      "training": "大规模预训练 + 强化学习 (RL) 提升推理，官方未披露细节",
+      "trainingEn": "Large pretraining + RL for reasoning; details not disclosed.",
+      "capabilities": "引入测试时推理（长思考），数学/代码/科学能力显著提升",
+      "capabilitiesEn": "Adds test-time reasoning with strong math/code/science gains.",
+      "sources": ["https://x.ai/news/grok-3"]
+    },
+    {
+      "name": "Grok-4",
+      "released": "2025-07",
+      "params": { "total": "unknown", "active": "unknown" },
+      "architecture": {
+        "type": "unknown（闭源）",
+        "attention": "unknown",
+        "tokenizer": "unknown",
+        "ffn": "unknown",
+        "context": "256K",
+        "posEmbed": "unknown",
+        "norm": "unknown",
+        "notes": "闭源前沿推理模型，原生工具使用与实时检索；提供 Grok 4 Heavy 多智能体版本；架构内部细节未公开",
+        "notesEn": "Closed frontier reasoning model with native tool use and real-time retrieval; Grok 4 Heavy multi-agent variant; internal architecture undisclosed."
+      },
+      "training": "大规模 RL 扩展推理，官方未披露架构参数",
+      "trainingEn": "Large-scale RL to scale reasoning; architecture params undisclosed.",
+      "capabilities": "前沿推理、工具调用与实时信息整合",
+      "capabilitiesEn": "Frontier reasoning with tool use and real-time information integration.",
+      "sources": ["https://x.ai/news/grok-4"]
+    }
+  ]
+}

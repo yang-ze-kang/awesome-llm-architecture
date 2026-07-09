@@ -4,6 +4,8 @@
   "org": "OpenAI",
   "openness": "closed",
   "homepage": "https://openai.com/",
+  "summary": "OpenAI 的旗舰闭源大模型系列，从对话 (GPT-3.5) 演进到全模态 (GPT-4o)、推理 (o1/o3) 与统一路由 (GPT-5)。架构参数长期不公开。",
+  "summaryEn": "OpenAI's flagship closed LLM series, evolving from chat (GPT-3.5) to omni multimodal (GPT-4o), reasoning (o1/o3) and a unified router (GPT-5). Architecture parameters remain undisclosed.",
   "lastReviewed": "2026-07-09",
   "versions": [
     {
@@ -15,10 +17,13 @@
         "attention": "MHA (推测)",
         "tokenizer": "BPE (cl100k_base)",
         "context": "4K–16K",
-        "notes": "ChatGPT 初代基座，架构细节闭源；GPT-3 为 Dense Transformer"
+        "notes": "ChatGPT 初代基座，架构细节闭源；GPT-3 为 Dense Transformer",
+        "notesEn": "First ChatGPT base model; architecture details closed. GPT-3 was a dense Transformer."
       },
       "training": "预训练 + SFT + RLHF (PPO)，首次大规模落地 RLHF 对齐",
+      "trainingEn": "Pretraining + SFT + RLHF (PPO); first large-scale deployment of RLHF alignment.",
       "capabilities": "对话、指令遵循，引爆 LLM 应用浪潮",
+      "capabilitiesEn": "Chat and instruction following; sparked the wave of LLM applications.",
       "sources": ["https://openai.com/blog/chatgpt"]
     },
     {
@@ -30,10 +35,13 @@
         "attention": "unknown",
         "tokenizer": "BPE (cl100k_base)",
         "context": "8K / 32K (后续 Turbo 128K)",
-        "notes": "多模态 (GPT-4V 支持图像输入)；架构参数完全闭源"
+        "notes": "多模态 (GPT-4V 支持图像输入)；架构参数完全闭源",
+        "notesEn": "Multimodal (GPT-4V accepts image input); architecture parameters entirely closed."
       },
       "training": "大规模预训练 + RLHF；技术报告未披露参数与数据细节",
+      "trainingEn": "Large-scale pretraining + RLHF; the technical report withholds parameter and data details.",
       "capabilities": "推理、代码、多语言大幅提升，多模态视觉理解",
+      "capabilitiesEn": "Major gains in reasoning, coding and multilingual ability, plus multimodal vision understanding.",
       "sources": ["https://arxiv.org/abs/2303.08774"]
     },
     {
@@ -45,26 +53,86 @@
         "attention": "unknown",
         "tokenizer": "o200k_base (新分词器)",
         "context": "128K",
-        "notes": "原生全模态 (文本/音频/图像统一模型)，低延迟实时语音"
+        "notes": "原生全模态 (文本/音频/图像统一模型)，端到端处理语音实现低延迟实时对话",
+        "notesEn": "Natively omni-modal (unified text/audio/image model); end-to-end speech enables low-latency realtime voice."
       },
       "training": "端到端多模态预训练 + 对齐（细节未公开）",
+      "trainingEn": "End-to-end multimodal pretraining + alignment (details undisclosed).",
       "capabilities": "实时语音对话、视觉、多语言，速度与成本优化",
+      "capabilitiesEn": "Realtime voice conversation, vision and multilingual support, optimized for speed and cost.",
       "sources": ["https://openai.com/index/hello-gpt-4o/"]
     },
     {
-      "name": "o1 / o3 (推理模型)",
-      "released": "2024-09 / 2025",
+      "name": "GPT-4.1 (标准 / mini / nano)",
+      "released": "2025-04-14",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "o200k_base",
+        "context": "1M",
+        "notes": "仅 API 发布的三档模型，输入上下文扩展至 100 万 token；面向编码与 Agent 长上下文优化；支持图像输入",
+        "notesEn": "API-only trio; input context extended to 1M tokens; optimized for coding and long-context agents; accepts image input."
+      },
+      "training": "预训练 + 对齐；针对编码与指令遵循强化（细节未公开）",
+      "trainingEn": "Pretraining + alignment; tuned for coding and instruction following (details undisclosed).",
+      "capabilities": "编码、长上下文、指令遵循提升；nano 为当时最便宜模型",
+      "capabilitiesEn": "Improved coding, long context and instruction following; nano was the cheapest model at launch.",
+      "sources": ["https://openai.com/index/gpt-4-1/"]
+    },
+    {
+      "name": "GPT-4.5 (研究预览)",
+      "released": "2025-02-27",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "o200k_base",
+        "context": "128K",
+        "notes": "定位为规模更大的研究预览，主打知识面与写作风格；API 于 2025-07-14 下线，为 GPT-5 让路",
+        "notesEn": "Positioned as a larger research preview emphasizing knowledge and writing style; removed from the API on 2025-07-14 ahead of GPT-5."
+      },
+      "training": "大规模无监督预训练 + 对齐（细节未公开）",
+      "trainingEn": "Large-scale unsupervised pretraining + alignment (details undisclosed).",
+      "capabilities": "更广知识、更自然的对话与写作，但推理未针对性强化",
+      "capabilitiesEn": "Broader knowledge and more natural conversation/writing, without targeted reasoning gains.",
+      "sources": ["https://openai.com/index/introducing-gpt-4-5/"]
+    },
+    {
+      "name": "o1 / o3 / o4-mini (推理模型)",
+      "released": "2024-09 / 2025-04",
       "params": { "total": "unknown" },
       "architecture": {
         "type": "unknown",
         "attention": "unknown",
         "tokenizer": "o200k_base",
         "context": "128K–200K",
-        "notes": "推理专用系列，训练时/推理时强化长链思考 (test-time compute)"
+        "notes": "推理专用系列，训练与推理阶段强化长链思考 (test-time compute)；o3/o4-mini 于 2025-04-16 发布并支持“看图思考”(图像参与推理)",
+        "notesEn": "Reasoning-focused series scaling chain-of-thought at train and inference time (test-time compute); o3/o4-mini launched 2025-04-16 and can reason over images."
       },
       "training": "大规模 RL 训练长链推理 (chain-of-thought)，推理时投入更多计算",
-      "capabilities": "数学、代码、科学推理显著提升；o3 进一步增强",
-      "sources": ["https://openai.com/index/learning-to-reason-with-llms/"]
+      "trainingEn": "Large-scale RL for chain-of-thought reasoning, with extra compute spent at inference.",
+      "capabilities": "数学、代码、科学推理显著提升；o3 支持工具使用与图像推理",
+      "capabilitiesEn": "Major gains in math, coding and scientific reasoning; o3 adds tool use and image reasoning.",
+      "sources": ["https://openai.com/index/learning-to-reason-with-llms/", "https://openai.com/index/introducing-o3-and-o4-mini/"]
+    },
+    {
+      "name": "GPT-5 (标准 / mini / nano)",
+      "released": "2025-08-07",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "o200k_base",
+        "context": "400K (272K 输入 + 128K 输出)",
+        "notes": "统一系统，路由器在快速回答与深度推理之间自动切换；多模态（文本/图像）；架构参数完全闭源",
+        "notesEn": "Unified system with a router that switches between fast answers and deep reasoning; multimodal (text/image); architecture parameters entirely closed."
+      },
+      "training": "预训练 + 大规模 RL 推理训练 + 对齐（细节未公开）",
+      "trainingEn": "Pretraining + large-scale RL reasoning training + alignment (details undisclosed).",
+      "capabilities": "推理、编码、Agent 与真实性全面提升；三档 (标准/mini/nano) 覆盖不同成本",
+      "capabilitiesEn": "Broad gains in reasoning, coding, agents and factuality; three tiers (standard/mini/nano) span cost points.",
+      "sources": ["https://openai.com/index/introducing-gpt-5/", "https://openai.com/index/introducing-gpt-5-for-developers/"]
     }
   ]
 }

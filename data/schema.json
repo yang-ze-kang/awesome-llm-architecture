@@ -10,6 +10,8 @@
     "org": { "type": "string", "description": "研发机构，如 阿里巴巴" },
     "openness": { "type": "string", "enum": ["open", "closed", "partial"], "description": "开源程度" },
     "homepage": { "type": "string", "description": "官方主页/文档链接（可选）" },
+    "summary": { "type": "string", "description": "厂商/系列一句话简介（中文）" },
+    "summaryEn": { "type": "string", "description": "One-line vendor summary (English)" },
     "lastReviewed": { "type": "string", "description": "上次核对日期 YYYY-MM-DD" },
     "versions": {
       "type": "array",
@@ -34,16 +36,21 @@
             "properties": {
               "type": { "type": "string", "description": "Dense | MoE | Hybrid | unknown" },
               "attention": { "type": "string", "description": "MHA | MQA | GQA | MLA | Linear | Hybrid | unknown" },
-              "tokenizer": { "type": "string" },
+              "tokenizer": { "type": "string", "description": "分词器与词表大小" },
               "ffn": { "type": "string", "description": "如 SwiGLU" },
               "moe": { "type": "string", "description": "专家配置，如 128 experts, 8 active" },
+              "layers": { "type": "string", "description": "层数，如 94 layers" },
               "context": { "type": "string", "description": "上下文长度，如 128K" },
               "posEmbed": { "type": "string", "description": "位置编码，如 RoPE" },
-              "notes": { "type": "string", "description": "其他架构要点" }
+              "norm": { "type": "string", "description": "归一化，如 RMSNorm、QK-Norm" },
+              "notes": { "type": "string", "description": "其他架构要点（中文）" },
+              "notesEn": { "type": "string", "description": "Other architecture notes (English)" }
             }
           },
-          "training": { "type": "string", "description": "训练方式：预训练规模、SFT/RLHF/DPO/蒸馏等" },
-          "capabilities": { "type": "string", "description": "核心能力进化（相对上一版）" },
+          "training": { "type": "string", "description": "训练方式（中文）：预训练规模、SFT/RLHF/DPO/蒸馏等" },
+          "trainingEn": { "type": "string", "description": "Training approach (English)" },
+          "capabilities": { "type": "string", "description": "核心能力进化（中文，相对上一版）" },
+          "capabilitiesEn": { "type": "string", "description": "Core capability evolution (English)" },
           "sources": {
             "type": "array",
             "items": { "type": "string" },

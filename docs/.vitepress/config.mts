@@ -10,9 +10,14 @@ const vendorSidebar = [
   { text: 'DeepSeek 深度求索', link: '/models/deepseek' },
   { text: 'Seed 字节跳动', link: '/models/seed' },
   { text: 'Kimi 月之暗面', link: '/models/kimi' },
+  { text: 'GLM 智谱', link: '/models/glm' },
+  { text: 'MiniMax', link: '/models/minimax' },
   { text: 'ChatGPT / GPT (OpenAI)', link: '/models/chatgpt' },
   { text: 'Claude (Anthropic)', link: '/models/claude' },
-  { text: 'MiniMax', link: '/models/minimax' },
+  { text: 'Gemini (Google)', link: '/models/gemini' },
+  { text: 'Llama (Meta)', link: '/models/llama' },
+  { text: 'Mistral', link: '/models/mistral' },
+  { text: 'Grok (xAI)', link: '/models/grok' },
 ]
 
 export default defineConfig({

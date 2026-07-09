@@ -4,6 +4,8 @@
   "org": "MiniMax",
   "openness": "partial",
   "homepage": "https://github.com/MiniMax-AI",
+  "summary": "MiniMax 以 Lightning 线性注意力起家（Text-01/M1），M2 转回全注意力 MoE，主打 Agent 与编码。",
+  "summaryEn": "MiniMax began with Lightning linear attention (Text-01/M1) then returned to full-attention MoE with M2, targeting agents and coding.",
   "lastReviewed": "2026-07-09",
   "versions": [
     {
@@ -18,10 +20,14 @@
         "moe": "32 experts, 2 active",
         "context": "1M (训练) / 4M (推理)",
         "posEmbed": "RoPE (Softmax 层)",
-        "notes": "以线性注意力 (Lightning Attention) 为主的混合架构，7/8 层线性 + 1 层 Softmax，超长上下文成本低"
+        "norm": "RMSNorm",
+        "notes": "以线性注意力 (Lightning Attention) 为主的混合架构，7/8 层线性 + 1 层 Softmax，超长上下文成本低",
+        "notesEn": "Mostly-linear (Lightning Attention) hybrid — 7/8 linear + 1 softmax layer — for cheap ultra-long context."
       },
       "training": "大规模预训练 + SFT + RLHF；线性注意力大幅降低长序列计算成本",
+      "trainingEn": "Large-scale pretraining + SFT + RLHF; linear attention slashes long-sequence compute.",
       "capabilities": "超长上下文（400万 token）、低成本推理",
+      "capabilitiesEn": "Ultra-long context (up to 4M tokens) with low-cost inference.",
       "sources": ["https://arxiv.org/abs/2501.08313", "https://github.com/MiniMax-AI/MiniMax-01"]
     },
     {
@@ -36,11 +42,36 @@
         "moe": "32 experts, 2 active",
         "context": "1M",
         "posEmbed": "RoPE",
-        "notes": "首个基于线性注意力的开源推理模型；CISPO RL 算法，思维链推理"
+        "norm": "RMSNorm",
+        "notes": "首个基于线性注意力的开源推理模型；CISPO RL 算法，思维链推理",
+        "notesEn": "First open reasoning model on linear attention; CISPO RL algorithm with chain-of-thought."
       },
       "training": "在 Text-01 基础上大规模 RL（CISPO 算法）激发推理；线性注意力使长 CoT 推理成本可控",
+      "trainingEn": "Large-scale RL (CISPO) on Text-01 to elicit reasoning; linear attention keeps long-CoT affordable.",
       "capabilities": "长链推理、超长上下文、Agent/工具使用，推理效率高",
+      "capabilitiesEn": "Long-CoT reasoning, ultra-long context, agent/tool use with high inference efficiency.",
       "sources": ["https://arxiv.org/abs/2506.13585", "https://github.com/MiniMax-AI/MiniMax-M1"]
+    },
+    {
+      "name": "MiniMax-M2",
+      "released": "2025-10",
+      "params": { "total": "230B", "active": "10B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "Full Attention (回归全注意力)",
+        "tokenizer": "BPE",
+        "ffn": "MoE",
+        "context": "长上下文",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "放弃线性注意力回归全注意力 MoE；10B 激活参数主打高效 Agent 与编码",
+        "notesEn": "Drops linear attention, returns to full-attention MoE; 10B active params tuned for efficient agents and coding."
+      },
+      "training": "大规模预训练 + 多阶段 RL；面向 Agent 工具使用与代码任务优化",
+      "trainingEn": "Large-scale pretraining + multi-stage RL; optimized for agentic tool use and coding.",
+      "capabilities": "编码与 Agent 任务突出，激活参数小、推理速度快",
+      "capabilitiesEn": "Strong on coding and agentic tasks with small active footprint and fast inference.",
+      "sources": ["https://github.com/MiniMax-AI/MiniMax-M2", "https://huggingface.co/MiniMaxAI/MiniMax-M2"]
     }
   ]
 }

@@ -1,0 +1,66 @@
+{
+  "vendor": "Gemini",
+  "vendorZh": "Google Gemini",
+  "org": "Google DeepMind",
+  "openness": "closed",
+  "homepage": "https://deepmind.google/technologies/gemini/",
+  "summary": "Google 的旗舰闭源多模态模型系列，原生多模态、超长上下文，2.5 起引入可控思考、3.0 强化推理与 Agent 能力。",
+  "summaryEn": "Google's flagship closed multimodal series — natively multimodal with ultra-long context; controllable thinking from 2.5 and stronger reasoning/agentic ability from 3.0.",
+  "lastReviewed": "2026-07-09",
+  "versions": [
+    {
+      "name": "Gemini 1.5 Pro / Flash",
+      "released": "2024-02",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "MoE (官方确认为稀疏 MoE)",
+        "attention": "unknown",
+        "tokenizer": "SentencePiece",
+        "context": "1M–2M",
+        "notes": "原生多模态（文本/图像/音频/视频），首个百万级上下文商用模型",
+        "notesEn": "Natively multimodal (text/image/audio/video); first commercial model with million-token context."
+      },
+      "training": "多模态预训练 + RLHF（细节未公开）",
+      "trainingEn": "Multimodal pretraining + RLHF (details undisclosed).",
+      "capabilities": "超长上下文、原生视频理解",
+      "capabilitiesEn": "Ultra-long context and native video understanding.",
+      "sources": ["https://arxiv.org/abs/2403.05530"]
+    },
+    {
+      "name": "Gemini 2.0 / 2.5 (Pro / Flash)",
+      "released": "2024-12 / 2025",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "MoE (推测)",
+        "attention": "unknown",
+        "tokenizer": "SentencePiece",
+        "context": "1M+",
+        "notes": "原生多模态（文本/图像/音频/视频）；2.5 引入 thinking（可控推理预算 thinking budget）与原生工具使用、Agent 能力",
+        "notesEn": "Natively multimodal (text/image/audio/video); 2.5 adds thinking (controllable thinking budget), native tool use and agentic capability."
+      },
+      "training": "多模态预训练 + 大规模 RL；引入 thinking budget",
+      "trainingEn": "Multimodal pretraining + large-scale RL; introduced the thinking budget.",
+      "capabilities": "深度思考、原生多模态、Agent、代码",
+      "capabilitiesEn": "Deep thinking, native multimodal, agentic behavior and coding.",
+      "sources": ["https://blog.google/technology/google-deepmind/"]
+    },
+    {
+      "name": "Gemini 3 / 3.1 Pro",
+      "released": "2025-11-18 / 2026-02-19",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "MoE (推测)",
+        "attention": "unknown",
+        "tokenizer": "SentencePiece",
+        "context": "1M",
+        "notes": "原生多模态（文本/图像/音频/视频）；主打更强推理与 Agent 编排；3.1 Pro 为增量升级（Preview）；架构参数未公开",
+        "notesEn": "Natively multimodal (text/image/audio/video); emphasizes stronger reasoning and agentic orchestration; 3.1 Pro is an incremental preview update; architecture parameters undisclosed."
+      },
+      "training": "多模态预训练 + 大规模 RL（细节未公开）",
+      "trainingEn": "Multimodal pretraining + large-scale RL (details undisclosed).",
+      "capabilities": "推理、编码、Agent 能力显著提升，保持原生多模态与百万上下文",
+      "capabilitiesEn": "Major gains in reasoning, coding and agentic capability while keeping native multimodality and million-token context.",
+      "sources": ["https://blog.google/products-and-platforms/products/gemini/gemini-3/", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/"]
+    }
+  ]
+}
