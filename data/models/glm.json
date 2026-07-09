@@ -114,6 +114,28 @@
       "capabilities": "多模态链式推理，图表/视频/GUI 理解",
       "capabilitiesEn": "Multimodal chain-of-thought over charts, video, and GUIs.",
       "sources": ["https://arxiv.org/abs/2507.01006", "https://github.com/zai-org/GLM-V", "https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking"]
+    },
+    {
+      "name": "GLM-5",
+      "released": "2026-02",
+      "params": { "total": "744B", "active": "MoE，激活参数未公开" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "DSA (DeepSeek 风格稀疏注意力)",
+        "tokenizer": "BPE",
+        "ffn": "细粒度 MoE + 共享专家",
+        "moe": "top-k 路由 + 无损负载均衡",
+        "context": "200K",
+        "posEmbed": "partial RoPE",
+        "norm": "RMSNorm + QK-Norm",
+        "notes": "智谱迄今最大开源 MoE（744B）；引入 DSA 稀疏注意力（Transformers 中对应 GlmMoeDsa 架构类）与 MTP，主打「从 Vibe Coding 到 Agentic Engineering」的智能体工程能力",
+        "notesEn": "Zhipu's largest open MoE to date (744B); adds DSA sparse attention (GlmMoeDsa class in Transformers) and MTP, targeting the shift 'from vibe coding to agentic engineering'."
+      },
+      "training": "大规模预训练 + 面向智能体/推理/代码的多阶段后训练与 RL；混合思考模式",
+      "trainingEn": "Large-scale pretraining + multi-stage post-training and RL for agentic/reasoning/coding; hybrid thinking modes.",
+      "capabilities": "复杂系统工程与智能体编码能力对标头部闭源模型，长上下文与推理效率进一步提升",
+      "capabilitiesEn": "Complex system engineering and agentic coding rivaling top closed models; further gains in long-context and reasoning efficiency.",
+      "sources": ["https://z.ai/blog/glm-5", "https://arxiv.org/abs/2602.15763", "https://github.com/zai-org/GLM-5", "https://huggingface.co/zai-org/GLM-5"]
     }
   ]
 }

@@ -157,6 +157,28 @@
       "capabilities": "透明可追溯的多步推理，数学/代码链式思考",
       "capabilitiesEn": "Transparent multi-step reasoning for math and code.",
       "sources": ["https://arxiv.org/abs/2506.10910", "https://mistral.ai/news/magistral/", "https://huggingface.co/mistralai/Magistral-Small-2506"]
+    },
+    {
+      "name": "Mistral Large 3 (2512)",
+      "released": "2025-12",
+      "params": { "total": "675B", "active": "约 41B" },
+      "architecture": {
+        "type": "MoE (Sparse Mixture of Experts)",
+        "attention": "GQA",
+        "tokenizer": "Tekken BPE",
+        "ffn": "SwiGLU 专家 FFN",
+        "moe": "稀疏 MoE，每 token 激活约 41B 参数",
+        "context": "256K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "Mistral 3 家族旗舰，首个开放权重的大规模前沿 MoE (Apache 2.0)；提供 Base 与 Instruct 版本；具体专家数/层数以 HF 配置为准",
+        "notesEn": "Flagship of the Mistral 3 family and the first open-weight large-scale frontier MoE (Apache 2.0); Base and Instruct variants; exact expert/layer counts per the HF config."
+      },
+      "training": "大规模预训练 + 指令微调；主打以约 41B 激活参数达到前沿性能并大幅降价",
+      "trainingEn": "Large-scale pretraining + instruction tuning; delivers frontier performance at ~41B active params with much lower cost.",
+      "capabilities": "开放权重前沿通用/编码能力，长上下文 256K，推理成本显著下降",
+      "capabilitiesEn": "Open-weight frontier general/coding ability, 256K long context, and substantially lower inference cost.",
+      "sources": ["https://mistral.ai/news/mistral-3/", "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512", "https://docs.mistral.ai/models/model-cards/mistral-large-3-25-12"]
     }
   ]
 }

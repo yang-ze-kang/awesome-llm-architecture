@@ -72,6 +72,48 @@
       "capabilities": "编码与 Agent 任务突出，激活参数小、推理速度快",
       "capabilitiesEn": "Strong on coding and agentic tasks with small active footprint and fast inference.",
       "sources": ["https://github.com/MiniMax-AI/MiniMax-M2", "https://huggingface.co/MiniMaxAI/MiniMax-M2"]
+    },
+    {
+      "name": "MiniMax-M2.1",
+      "released": "2025-12",
+      "params": { "total": "230B", "active": "10B" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "Full Attention",
+        "tokenizer": "BPE",
+        "ffn": "MoE",
+        "context": "长上下文",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "M2 的迭代版，沿用全注意力 MoE（230B/激活10B）；强化多语言编程与真实复杂任务的泛化能力",
+        "notesEn": "Iteration of M2 keeping the full-attention MoE (230B / 10B active); improves multilingual programming and generalization on real-world complex tasks."
+      },
+      "training": "在 M2 基础上继续后训练与 RL 优化，面向多语言、多任务编码",
+      "trainingEn": "Continued post-training and RL over M2, targeting multilingual and multi-task coding.",
+      "capabilities": "多语言编程与复杂任务泛化显著增强",
+      "capabilitiesEn": "Notably stronger multilingual programming and complex-task generalization.",
+      "sources": ["https://www.minimax.io/news/minimax-m21", "https://github.com/MiniMax-AI/MiniMax-M2.1"]
+    },
+    {
+      "name": "MiniMax-M3",
+      "released": "2026-05",
+      "params": { "total": "428B", "active": "MoE，激活参数未公开" },
+      "architecture": {
+        "type": "MoE (原生多模态)",
+        "attention": "MSA (MiniMax Sparse Attention 稀疏注意力)",
+        "tokenizer": "BPE",
+        "ffn": "MoE",
+        "context": "1M",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "428B 多模态 MoE；采用 MiniMax Sparse Attention (MSA)，长上下文响应速度较全注意力提升约 15.6 倍；原生多模态，主打前沿编码与 Agent",
+        "notesEn": "428B multimodal MoE; MiniMax Sparse Attention (MSA) claims ~15.6x long-context response speedup over full attention; native multimodality for frontier coding and agents."
+      },
+      "training": "大规模多模态预训练 + 多阶段 RL；面向长上下文推理与 Agent 工作流",
+      "trainingEn": "Large-scale multimodal pretraining + multi-stage RL; targets long-context reasoning and agentic workflows.",
+      "capabilities": "1M 上下文、原生多模态、前沿编码与 Agent 能力，长上下文吞吐大幅提升",
+      "capabilitiesEn": "1M context, native multimodality, frontier coding and agentic ability with much higher long-context throughput.",
+      "sources": ["https://www.minimax.io/blog/minimax-m3", "https://arxiv.org/abs/2606.13392", "https://github.com/MiniMax-AI/MiniMax-M3", "https://huggingface.co/MiniMaxAI/MiniMax-M3"]
     }
   ]
 }

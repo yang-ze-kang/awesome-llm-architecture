@@ -201,6 +201,28 @@
       "capabilities": "多模态推理、视觉 Agent、超长视频与文档理解显著增强",
       "capabilitiesEn": "Strong multimodal reasoning, visual agents, ultra-long video and document understanding.",
       "sources": ["https://arxiv.org/abs/2511.21631", "https://github.com/QwenLM/Qwen3-VL"]
+    },
+    {
+      "name": "Qwen3.5-397B-A17B",
+      "released": "2026-02",
+      "params": { "total": "397B", "active": "17B" },
+      "architecture": {
+        "type": "MoE (原生多模态)",
+        "attention": "GQA + QK-Norm",
+        "tokenizer": "BBPE, 151k vocab",
+        "ffn": "SwiGLU",
+        "moe": "细粒度 MoE，激活约 17B",
+        "context": "262K",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm + QK-Norm",
+        "notes": "原生多模态旗舰 MoE（397B/激活17B）；主打「原生多模态 Agent」与高效推理，同期发布 0.8B–9B 端侧小模型与 Qwen3.5-Omni",
+        "notesEn": "Natively-multimodal flagship MoE (397B / 17B active); targets 'native multimodal agents' and efficient inference, alongside 0.8B–9B on-device models and Qwen3.5-Omni."
+      },
+      "training": "大规模多模态预训练 + SFT + 多阶段 RL；混合思考模式",
+      "trainingEn": "Large-scale multimodal pretraining + SFT + multi-stage RL; hybrid thinking modes.",
+      "capabilities": "以 17B 激活参数超越自家万亿参数模型，原生多模态与 Agent 能力显著增强",
+      "capabilitiesEn": "Beats Alibaba's own trillion-param model with only 17B active params; strong native multimodal and agentic ability.",
+      "sources": ["https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894", "https://qwen.ai/blog?id=qwen3.5", "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"]
     }
   ]
 }

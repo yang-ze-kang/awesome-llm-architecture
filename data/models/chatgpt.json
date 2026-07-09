@@ -133,6 +133,60 @@
       "capabilities": "推理、编码、Agent 与真实性全面提升；三档 (标准/mini/nano) 覆盖不同成本",
       "capabilitiesEn": "Broad gains in reasoning, coding, agents and factuality; three tiers (standard/mini/nano) span cost points.",
       "sources": ["https://openai.com/index/introducing-gpt-5/", "https://openai.com/index/introducing-gpt-5-for-developers/"]
+    },
+    {
+      "name": "GPT-5.1 (Instant / Thinking)",
+      "released": "2025-11-12",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "o200k_base",
+        "context": "unknown",
+        "notes": "GPT-5 的迭代升级，分 Instant 与 Thinking 两档并自动路由；主打更自然的对话个性与自适应推理；架构参数完全闭源",
+        "notesEn": "Iterative GPT-5 upgrade split into Instant and Thinking tiers with automatic routing; emphasizes warmer conversational personality and adaptive reasoning; architecture parameters entirely closed."
+      },
+      "training": "预训练 + RL 推理训练 + 对齐（细节未公开）",
+      "trainingEn": "Pretraining + RL reasoning training + alignment (details undisclosed).",
+      "capabilities": "更自然的对话与指令遵循，自适应推理按任务动态分配思考",
+      "capabilitiesEn": "More natural conversation and instruction following, with adaptive reasoning that allocates thinking per task.",
+      "sources": ["https://openai.com/index/gpt-5-1/", "https://openai.com/index/gpt-5-system-card-addendum-gpt-5-1/"]
+    },
+    {
+      "name": "GPT-5.2 (标准 / Codex)",
+      "released": "2025-12-11",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "o200k_base",
+        "context": "unknown",
+        "notes": "面向 Agent、编码与知识工作的长上下文主力模型；支持可变推理力度 (variable reasoning effort)；含 GPT-5.2-Codex 编码变体；架构参数完全闭源",
+        "notesEn": "Long-context workhorse for agents, coding and knowledge work; supports variable reasoning effort; includes a GPT-5.2-Codex coding variant; architecture parameters entirely closed."
+      },
+      "training": "预训练 + 大规模 RL 推理训练 + 对齐（细节未公开）",
+      "trainingEn": "Pretraining + large-scale RL reasoning training + alignment (details undisclosed).",
+      "capabilities": "可调推理力度、编码与科学/数学能力提升，长上下文 Agent 场景强化",
+      "capabilitiesEn": "Adjustable reasoning effort, stronger coding and science/math ability, and improved long-context agentic use.",
+      "sources": ["https://openai.com/index/introducing-gpt-5-2/", "https://openai.com/index/introducing-gpt-5-2-codex/", "https://openai.com/index/gpt-5-system-card-update-gpt-5-2/"]
+    },
+    {
+      "name": "GPT-5.6 Sol (预览)",
+      "released": "2026-06-26",
+      "params": { "total": "unknown" },
+      "architecture": {
+        "type": "unknown",
+        "attention": "unknown",
+        "tokenizer": "o200k_base",
+        "context": "unknown",
+        "notes": "OpenAI 预览的下一代模型 (代号 Sol)，为预览阶段；架构参数完全闭源",
+        "notesEn": "OpenAI's previewed next-generation model (codename Sol), in preview stage; architecture parameters entirely closed."
+      },
+      "training": "预训练 + RL 推理训练 + 对齐（细节未公开）",
+      "trainingEn": "Pretraining + RL reasoning training + alignment (details undisclosed).",
+      "capabilities": "定位为下一代能力提升（官方预览，细节有限）",
+      "capabilitiesEn": "Positioned as a next-generation capability step (official preview, limited details).",
+      "sources": ["https://openai.com/index/previewing-gpt-5-6-sol/"]
     }
   ]
 }

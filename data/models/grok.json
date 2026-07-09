@@ -114,6 +114,48 @@
       "capabilities": "前沿推理、工具调用与实时信息整合",
       "capabilitiesEn": "Frontier reasoning with tool use and real-time information integration.",
       "sources": ["https://x.ai/news/grok-4"]
+    },
+    {
+      "name": "Grok 4.1",
+      "released": "2025-11",
+      "params": { "total": "unknown", "active": "unknown" },
+      "architecture": {
+        "type": "unknown（闭源）",
+        "attention": "unknown",
+        "tokenizer": "unknown",
+        "ffn": "unknown",
+        "context": "unknown",
+        "posEmbed": "unknown",
+        "norm": "unknown",
+        "notes": "Grok 4 的迭代升级，含 Grok 4.1 Fast 与 Agent Tools API；架构内部细节未公开",
+        "notesEn": "Iterative upgrade over Grok 4, including a Grok 4.1 Fast variant and an Agent Tools API; internal architecture undisclosed."
+      },
+      "training": "大规模 RL 扩展推理，官方未披露架构参数",
+      "trainingEn": "Large-scale RL to scale reasoning; architecture params undisclosed.",
+      "capabilities": "推理与 Agent 工具使用增强，Fast 变体优化延迟与成本",
+      "capabilitiesEn": "Improved reasoning and agentic tool use; the Fast variant optimizes latency and cost.",
+      "sources": ["https://x.ai/news/grok-4-1", "https://x.ai/news/grok-4-1-fast", "https://data.x.ai/2025-11-17-grok-4-1-model-card.pdf"]
+    },
+    {
+      "name": "Grok 4.5",
+      "released": "2026-07",
+      "params": { "total": "unknown", "active": "unknown" },
+      "architecture": {
+        "type": "unknown（闭源）",
+        "attention": "unknown",
+        "tokenizer": "unknown",
+        "ffn": "unknown",
+        "context": "unknown",
+        "posEmbed": "unknown",
+        "norm": "unknown",
+        "notes": "闭源前沿模型，主打编码、Agent 任务与知识工作；上线 Grok Build 与 API；架构内部细节未公开",
+        "notesEn": "Closed frontier model targeting coding, agentic tasks and knowledge work; available on Grok Build and API; internal architecture undisclosed."
+      },
+      "training": "大规模 RL 扩展推理，官方未披露架构参数",
+      "trainingEn": "Large-scale RL to scale reasoning; architecture params undisclosed.",
+      "capabilities": "编码、Agent 与知识工作能力提升（xAI 定位为 Opus 级模型）",
+      "capabilitiesEn": "Stronger coding, agentic and knowledge-work ability (positioned by xAI as an Opus-class model).",
+      "sources": ["https://x.ai/news/grok-4-5", "https://docs.x.ai/developers/grok-4-5"]
     }
   ]
 }

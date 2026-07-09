@@ -143,6 +143,28 @@
       "capabilities": "长上下文推理效率大幅提升，能力与 V3.1 持平并显著降本",
       "capabilitiesEn": "Much better long-context efficiency at parity with V3.1, at markedly lower cost.",
       "sources": ["https://api-docs.deepseek.com/news/news250929", "https://github.com/deepseek-ai/DeepSeek-V3.2-Exp"]
+    },
+    {
+      "name": "DeepSeek-V4 (Preview: Pro / Flash)",
+      "released": "2026-04",
+      "params": { "total": "Pro 1.6T / Flash 284B", "active": "MoE，激活参数未公开" },
+      "architecture": {
+        "type": "MoE",
+        "attention": "Hybrid：CSA (Compressed Sparse Attention) + HCA (Heavily Compressed Attention)，基于 MLA 演进",
+        "tokenizer": "BBPE",
+        "ffn": "DeepSeekMoE + aux-loss-free",
+        "moe": "细粒度专家 + 共享专家",
+        "context": "1M",
+        "posEmbed": "RoPE",
+        "norm": "RMSNorm",
+        "notes": "面向百万级 token 上下文；混合注意力（CSA 压缩稀疏注意力 + HCA 高度压缩注意力）大幅降低长上下文 FLOPs；提供 Pro (1.6T) 与 Flash (284B) 两档",
+        "notesEn": "Targets million-token context; hybrid attention (Compressed Sparse Attention + Heavily Compressed Attention) sharply cuts long-context FLOPs; Pro (1.6T) and Flash (284B) tiers."
+      },
+      "training": "大规模预训练 + 多阶段 RL；面向高效百万级上下文与 Agent 任务",
+      "trainingEn": "Large-scale pretraining + multi-stage RL; tuned for efficient million-token context and agentic tasks.",
+      "capabilities": "原生百万 token 上下文且成本大幅下降，Agent 与长文档推理能力显著增强",
+      "capabilitiesEn": "Native million-token context at much lower cost; stronger agentic and long-document reasoning.",
+      "sources": ["https://api-docs.deepseek.com/news/news260424", "https://arxiv.org/abs/2606.19348", "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro", "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"]
     }
   ]
 }
