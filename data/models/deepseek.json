@@ -6,7 +6,7 @@
   "homepage": "https://github.com/deepseek-ai",
   "summary": "深度求索开源 MoE 路线的引领者，首创 MLA 与 aux-loss-free 负载均衡，V3/R1/V3.2 持续刷新开源上限。",
   "summaryEn": "DeepSeek pioneered the open MoE path — inventor of MLA and aux-loss-free balancing; V3/R1/V3.2 keep raising the open-weight bar.",
-  "lastReviewed": "2026-07-09",
+  "lastReviewed": "2026-07-12",
   "versions": [
     {
       "name": "DeepSeek-V2",
@@ -147,18 +147,18 @@
     {
       "name": "DeepSeek-V4 (Preview: Pro / Flash)",
       "released": "2026-04",
-      "params": { "total": "Pro 1.6T / Flash 284B", "active": "MoE，激活参数未公开" },
+      "params": { "total": "Pro 1.6T / Flash 284B", "active": "Pro 49B / Flash 13B" },
       "architecture": {
         "type": "MoE",
-        "attention": "Hybrid：CSA (Compressed Sparse Attention) + HCA (Heavily Compressed Attention)，基于 MLA 演进",
+        "attention": "Token-wise compression + DSA (DeepSeek Sparse Attention)",
         "tokenizer": "BBPE",
         "ffn": "DeepSeekMoE + aux-loss-free",
         "moe": "细粒度专家 + 共享专家",
         "context": "1M",
         "posEmbed": "RoPE",
         "norm": "RMSNorm",
-        "notes": "面向百万级 token 上下文；混合注意力（CSA 压缩稀疏注意力 + HCA 高度压缩注意力）大幅降低长上下文 FLOPs；提供 Pro (1.6T) 与 Flash (284B) 两档",
-        "notesEn": "Targets million-token context; hybrid attention (Compressed Sparse Attention + Heavily Compressed Attention) sharply cuts long-context FLOPs; Pro (1.6T) and Flash (284B) tiers."
+        "notes": "面向百万级 token 上下文；逐 token 压缩与 DSA 大幅降低长上下文计算和显存开销；提供 Pro (1.6T/49B active) 与 Flash (284B/13B active) 两档",
+        "notesEn": "Targets million-token context; token-wise compression and DSA sharply reduce long-context compute and memory; Pro (1.6T/49B active) and Flash (284B/13B active) tiers."
       },
       "training": "大规模预训练 + 多阶段 RL；面向高效百万级上下文与 Agent 任务",
       "trainingEn": "Large-scale pretraining + multi-stage RL; tuned for efficient million-token context and agentic tasks.",

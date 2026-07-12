@@ -8,6 +8,8 @@ title: LLM 架构演进图鉴
 
 数据由 GitHub Actions 每日借助 LLM 联网检索、增量更新（经人工审核合并）。术语解释见[架构术语表](/concepts)。
 
+如果目标是系统学习或设计新模型，建议先阅读[架构研究指南](/research-guide)：它把模型拆成输入表示、序列混合、参数容量、训练策略和 Agent 系统五层，并给出实验矩阵。
+
 ## 总览对比
 
 <OverviewTable />

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
+import { withBase } from 'vitepress'
 import { data as vendors } from '../models.data'
 import { lang, initLang } from './useLang'
 
@@ -53,7 +54,7 @@ const rows = computed(() =>
       </thead>
       <tbody>
         <tr v-for="r in rows" :key="r.slug">
-          <td><a :href="`./models/${r.slug}`">{{ r.vendor }} <span class="zh">{{ r.vendorZh }}</span></a></td>
+          <td><a :href="withBase(`/models/${r.slug}`)">{{ r.vendor }} <span class="zh">{{ r.vendorZh }}</span></a></td>
           <td>{{ r.latestName }}</td>
           <td>{{ r.params }}</td>
           <td>{{ r.type }}</td>

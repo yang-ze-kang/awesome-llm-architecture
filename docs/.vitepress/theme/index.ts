@@ -5,6 +5,8 @@ import VersionTimeline from './VersionTimeline.vue'
 import ArchTable from './ArchTable.vue'
 import OverviewTable from './OverviewTable.vue'
 import LangToggle from './LangToggle.vue'
+import ArchitectureDiagram from './ArchitectureDiagram.vue'
+import EvolutionMap from './EvolutionMap.vue'
 import './custom.css'
 
 export default {
@@ -20,5 +22,7 @@ export default {
     app.component('VersionTimeline', VersionTimeline)
     app.component('ArchTable', ArchTable)
     app.component('OverviewTable', OverviewTable)
+    app.component('ArchitectureDiagram', ArchitectureDiagram)
+    app.component('EvolutionMap', EvolutionMap)
   },
 } satisfies Theme

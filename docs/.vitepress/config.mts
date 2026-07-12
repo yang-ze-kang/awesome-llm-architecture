@@ -26,7 +26,11 @@ export default defineConfig({
   description: '主流大语言模型的架构细节、版本演变与训练方式 / A field guide to mainstream LLM architectures',
   lastUpdated: true,
   cleanUrls: true,
-  ignoreDeadLinks: true,
+  vite: {
+    // Keep the local dev server private. In particular, disabling CORS blocks
+    // unrelated websites from reading local project files through the server.
+    server: { host: '127.0.0.1', cors: false },
+  },
 
   head: [
     ['meta', { name: 'theme-color', content: '#3c8772' }],
@@ -37,14 +41,16 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '模型', link: '/models/qwen' },
+      { text: '研究指南', link: '/research-guide' },
       { text: '术语', link: '/concepts' },
-      { text: 'GitHub', link: 'https://github.com/' },
+      { text: 'GitHub', link: 'https://github.com/yang-ze-kang/awesome-llm-architecture' },
     ],
     sidebar: [
       {
         text: '总览',
         items: [
           { text: '首页 / 对比总表', link: '/' },
+          { text: '架构研究指南', link: '/research-guide' },
           { text: '架构术语表', link: '/concepts' },
         ],
       },

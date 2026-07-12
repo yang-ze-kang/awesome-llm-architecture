@@ -6,7 +6,7 @@
   "homepage": "https://deepmind.google/technologies/gemini/",
   "summary": "Google 的旗舰闭源多模态模型系列，原生多模态、超长上下文，2.5 起引入可控思考、3.0 强化推理与 Agent 能力。",
   "summaryEn": "Google's flagship closed multimodal series — natively multimodal with ultra-long context; controllable thinking from 2.5 and stronger reasoning/agentic ability from 3.0.",
-  "lastReviewed": "2026-07-09",
+  "lastReviewed": "2026-07-12",
   "versions": [
     {
       "name": "Gemini 1.5 Pro / Flash",
@@ -63,21 +63,21 @@
       "sources": ["https://blog.google/products-and-platforms/products/gemini/gemini-3/", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/"]
     },
     {
-      "name": "Gemini 3.5 (Pro / Flash)",
+      "name": "Gemini 3.5 Flash",
       "released": "2026-05-19",
       "params": { "total": "unknown" },
       "architecture": {
         "type": "MoE (推测)",
         "attention": "unknown",
         "tokenizer": "SentencePiece",
-        "context": "2M (Pro) / 1M",
-        "notes": "Google I/O 26 发布，定位 “frontier intelligence with action”，强化 Agent 与工具行动能力；Pro 提供 Deep Think 模式与 2M 上下文；原生多模态；架构参数未公开",
-        "notesEn": "Announced at Google I/O 26 as \"frontier intelligence with action\", emphasizing agentic tool action; Pro adds a Deep Think mode and 2M context; natively multimodal; architecture parameters undisclosed."
+        "context": "1M",
+        "notes": "Google I/O 26 发布，定位 “frontier intelligence with action”，强化长程 Agent、子 Agent 编排与工具行动能力；原生多模态；架构参数未公开",
+        "notesEn": "Announced at Google I/O 26 as \"frontier intelligence with action\", emphasizing long-horizon agents, sub-agent orchestration and tool use; natively multimodal; architecture parameters undisclosed."
       },
       "training": "多模态预训练 + 大规模 RL（细节未公开）",
       "trainingEn": "Multimodal pretraining + large-scale RL (details undisclosed).",
-      "capabilities": "更强的 Agent 行动与工具编排，推理与编码提升，Pro 支持 Deep Think 与 2M 上下文",
-      "capabilitiesEn": "Stronger agentic action and tool orchestration, improved reasoning and coding; Pro supports Deep Think and 2M context.",
+      "capabilities": "更强的长程 Agent、子 Agent 部署与工具编排能力，同时提升推理、编码和多模态理解",
+      "capabilitiesEn": "Stronger long-horizon agents, sub-agent deployment and tool orchestration, alongside better reasoning, coding and multimodal understanding.",
       "sources": ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/", "https://deepmind.google/models/model-cards/gemini-3-5-flash/", "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash"]
     }
   ]

@@ -1,6 +1,6 @@
 # LLM 架构演进图鉴 · Field Guide to LLM Architectures
 
-系统总结主流大语言模型（Qwen、DeepSeek、字节 Seed、Kimi、ChatGPT、Claude、MiniMax 等）的**架构细节**（attention、tokenizer、FFN、MoE 等）、**版本演变历程**、**训练方式**，以及各版本的**参数量与核心能力进化**。闭源模型仅收录公开信息。
+系统总结主流大语言模型（Qwen、DeepSeek、字节 Seed、Kimi、ChatGPT、Claude、MiniMax 等）的**架构细节**（attention、tokenizer、FFN、MoE 等）、**版本演变历程**、**训练方式**，以及各版本的**参数量与核心能力进化**。每个模型页面提供架构图、演化路线、核心机制拆解、设计取舍与研究启发；闭源模型仅收录公开信息。
 
 站点用 [VitePress](https://vitepress.dev/) 构建，部署在 GitHub Pages。数据由 GitHub Actions 每天借助 Claude（`claude-opus-4-8` + web search）联网检索是否有新模型/新版本，并以 PR 形式增量更新（人工审核后合并）。
 
@@ -13,6 +13,7 @@ data/
 docs/
   index.md              # 首页 + 总览对比表
   concepts.md           # 架构术语表（GQA/MLA/MoE/SwiGLU/RoPE…）
+  research-guide.md     # 架构研究方法、成本拆解与实验矩阵
   models/<vendor>.md    # 每厂商详情页（时间线 + 架构对比表）
   .vitepress/           # 配置、数据加载器、主题组件
 scripts/
@@ -26,10 +27,10 @@ scripts/
 ## 本地开发
 
 ```bash
-npm install
+npm ci
 npm run docs:dev      # 本地预览 http://localhost:5173
 npm run docs:build    # 构建静态站点
-npm run validate      # 校验 data/models/*.json 是否符合 schema
+npm run validate      # 校验 schema、URL、日期、重复项，以及数据/页面/侧边栏映射
 ```
 
 ## 部署到 GitHub Pages（一次性配置）
@@ -56,7 +57,7 @@ python scripts/update_models.py --vendor qwen --dry-run   # 只打印，不写�
 
 ## 贡献
 
-新增模型 = 在 `data/models/` 加一个 JSON 文件（照 `schema.json`），并在 `docs/.vitepress/config.mts` 侧边栏、`docs/models/` 加对应页面即可。修订某版本 = 直接改对应厂商 JSON。数据字段含义见 `data/schema.json`。
+新增模型 = 在 `data/models/` 加一个 JSON 文件（照 `schema.json`），在 `docs/.vitepress/config.mts` 加侧边栏，在 `docs/models/` 加详情页，并在 `docs/.vitepress/theme/model-guides.ts` 补充架构图和演化图配置。修订某版本 = 直接改对应厂商 JSON。数据字段含义见 `data/schema.json`。提交前请运行 `npm run validate` 和 `npm run docs:build`。
 
 ## 数据准确性说明
 

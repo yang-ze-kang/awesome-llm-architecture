@@ -6,7 +6,7 @@
   "homepage": "https://openai.com/",
   "summary": "OpenAI 的旗舰闭源大模型系列，从对话 (GPT-3.5) 演进到全模态 (GPT-4o)、推理 (o1/o3) 与统一路由 (GPT-5)。架构参数长期不公开。",
   "summaryEn": "OpenAI's flagship closed LLM series, evolving from chat (GPT-3.5) to omni multimodal (GPT-4o), reasoning (o1/o3) and a unified router (GPT-5). Architecture parameters remain undisclosed.",
-  "lastReviewed": "2026-07-09",
+  "lastReviewed": "2026-07-12",
   "versions": [
     {
       "name": "GPT-3.5 Turbo",
@@ -171,22 +171,22 @@
       "sources": ["https://openai.com/index/introducing-gpt-5-2/", "https://openai.com/index/introducing-gpt-5-2-codex/", "https://openai.com/index/gpt-5-system-card-update-gpt-5-2/"]
     },
     {
-      "name": "GPT-5.6 Sol (预览)",
-      "released": "2026-06-26",
+      "name": "GPT-5.6 (Sol / Terra / Luna)",
+      "released": "2026-07-09",
       "params": { "total": "unknown" },
       "architecture": {
         "type": "unknown",
         "attention": "unknown",
         "tokenizer": "o200k_base",
         "context": "unknown",
-        "notes": "OpenAI 预览的下一代模型 (代号 Sol)，为预览阶段；架构参数完全闭源",
-        "notesEn": "OpenAI's previewed next-generation model (codename Sol), in preview stage; architecture parameters entirely closed."
+        "notes": "Sol 为旗舰、Terra 平衡能力与成本、Luna 主打速度与低成本；支持可调推理力度与显式 prompt caching；架构参数完全闭源",
+        "notesEn": "Sol is the flagship, Terra balances capability and cost, and Luna prioritizes speed and low cost; supports adjustable reasoning effort and explicit prompt caching; architecture parameters remain closed."
       },
       "training": "预训练 + RL 推理训练 + 对齐（细节未公开）",
       "trainingEn": "Pretraining + RL reasoning training + alignment (details undisclosed).",
-      "capabilities": "定位为下一代能力提升（官方预览，细节有限）",
-      "capabilitiesEn": "Positioned as a next-generation capability step (official preview, limited details).",
-      "sources": ["https://openai.com/index/previewing-gpt-5-6-sol/"]
+      "capabilities": "面向复杂知识工作、编码、科研、网络安全、计算机操作与设计；三档覆盖不同性能和成本需求",
+      "capabilitiesEn": "Targets complex knowledge work, coding, science, cybersecurity, computer use and design; three tiers cover different performance and cost needs.",
+      "sources": ["https://openai.com/index/gpt-5-6/", "https://openai.com/index/previewing-gpt-5-6-sol/"]
     }
   ]
 }

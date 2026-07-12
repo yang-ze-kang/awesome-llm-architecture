@@ -23,8 +23,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+      - name: Validate model data and page mappings
+        run: npm run validate
       - name: Build VitePress site
         env:
           # 仓库名若不是 awesome-llm-architecture，改这里或删掉用默认

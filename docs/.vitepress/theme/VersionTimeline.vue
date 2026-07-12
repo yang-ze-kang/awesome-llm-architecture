@@ -11,8 +11,8 @@ const entry = computed(() => vendors.find((v) => v.slug === props.vendor))
 
 const t = computed(() =>
   lang.value === 'en'
-    ? { arch: 'Arch:', ctx: ' context', train: 'Training:', caps: 'Capabilities:', src: 'Sources:', notFound: 'No data for vendor: ' }
-    : { arch: '架构:', ctx: ' context', train: '训练:', caps: '能力进化:', src: '来源:', notFound: '未找到厂商数据：' },
+    ? { arch: 'Arch:', active: 'active', ctx: ' context', train: 'Training:', caps: 'Capabilities:', src: 'Sources:', notFound: 'No data for vendor: ' }
+    : { arch: '架构:', active: '激活', ctx: ' 上下文', train: '训练:', caps: '能力进化:', src: '来源:', notFound: '未找到厂商数据：' },
 )
 </script>
 
@@ -25,7 +25,7 @@ const t = computed(() =>
           <span class="ver-name">{{ ver.name }}</span>
           <span v-if="ver.released" class="ver-date">{{ ver.released }}</span>
           <span v-if="ver.params?.total" class="ver-params">
-            {{ ver.params.total }}<template v-if="ver.params.active"> (激活 {{ ver.params.active }})</template>
+            {{ ver.params.total }}<template v-if="ver.params.active"> ({{ t.active }} {{ ver.params.active }})</template>
           </span>
         </div>
         <p v-if="ver.architecture?.type || ver.architecture?.attention" class="ver-arch">
