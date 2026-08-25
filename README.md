@@ -1,3 +1,5 @@
+
+
 # LLM Architecture Field Guide · LLM 架构演进图鉴
 
 [![Website](https://img.shields.io/badge/Website-Read_Online-3c8772?style=for-the-badge&logo=githubpages&logoColor=white)](https://yang-ze-kang.github.io/awesome-llm-architecture/)
@@ -59,7 +61,7 @@ Requirements: Node.js 20 or later.
 
 ```bash
 npm ci
-npm run docs:dev      # Local preview: http://127.0.0.1:5173
+npm run docs:dev      # Local preview: http://localhost:5173
 npm run validate      # Validate data, URLs, dates, pages, and guide mappings
 npm run docs:build    # Build the static site
 npm run docs:preview  # Preview the production build
@@ -172,7 +174,7 @@ scripts/
 
 ```bash
 npm ci
-npm run docs:dev      # 本地预览：http://127.0.0.1:5173
+npm run docs:dev      # 本地预览：http://localhost:5173
 npm run validate      # 校验数据、URL、日期、页面与图解映射
 npm run docs:build    # 构建静态站点
 npm run docs:preview  # 预览生产构建
